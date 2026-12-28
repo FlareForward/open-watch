@@ -1,0 +1,7 @@
+{
+  "name": "oz-wizard-patched-fixture",
+  "private": true,
+  "devDependencies": {
+    "@openzeppelin/wizard": "0.10.9"
+  }
+}

@@ -1,0 +1,634 @@
+[
+  {
+    "uid": "SOL-2026-8",
+    "name": "OverlappingRecursiveStorageStructCopyCorruption",
+    "link": "https://blog.soliditylang.org/2026/11/19/overlapping-recursive-storage-struct-copy-corruption-bug/",
+    "introduced": "0.4.9",
+    "fixed": "0.8.39",
+    "severity": "medium",
+    "conditions": {
+      "viaIR": false
+    }
+  },
+  {
+    "uid": "SOL-2026-8",
+    "name": "OverlappingRecursiveStorageStructCopyCorruptionViaIR",
+    "link": "https://blog.soliditylang.org/2026/11/19/overlapping-recursive-storage-struct-copy-corruption-bug/",
+    "introduced": "0.8.13",
+    "fixed": "0.8.39",
+    "severity": "medium",
+    "conditions": {
+      "viaIR": true
+    }
+  },
+  {
+    "uid": "SOL-2026-7",
+    "name": "YulOptimizerKnowledgeBaseStaleBookkeeping",
+    "link": "https://blog.soliditylang.org/2026/10/22/yul-optimizer-knowledge-base-stale-bookkeeping-bug/",
+    "introduced": "0.8.19",
+    "fixed": "0.8.38",
+    "severity": "low",
+    "conditions": {
+      "yulOptimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2026-6",
+    "name": "MisorderedNamedParametersInRequireWithCustomErrors",
+    "link": "https://blog.soliditylang.org/2026/09/10/misordered-named-parameters-in-require-with-custom-errors-bug/",
+    "introduced": "0.8.26",
+    "fixed": "0.8.37",
+    "severity": "very low",
+    "conditions": {
+      "viaIR": true
+    }
+  },
+  {
+    "uid": "SOL-2026-5",
+    "name": "MemoryByteArrayElementDeleteClearsWholeWord",
+    "link": "https://blog.soliditylang.org/2026/09/10/memory-byte-array-element-delete-clears-whole-word-bug/",
+    "fixed": "0.8.37",
+    "severity": "low/medium",
+    "conditions": {
+      "viaIR": false
+    }
+  },
+  {
+    "uid": "SOL-2026-4",
+    "name": "SpillSlotCollisionAcrossMutualRecursion",
+    "link": "https://blog.soliditylang.org/2026/09/10/spill-slot-collision-across-mutual-recursion-bug/",
+    "introduced": "0.7.2",
+    "fixed": "0.8.37",
+    "severity": "low/medium",
+    "conditions": {
+      "viaIR": true
+    }
+  },
+  {
+    "uid": "SOL-2026-3",
+    "name": "InheritanceOrderReversalOnStorageEndWarning",
+    "link": "https://blog.soliditylang.org/2026/07/09/inheritance-order-reversal-on-storage-end-warning-bug/",
+    "introduced": "0.8.29",
+    "fixed": "0.8.36",
+    "severity": "medium"
+  },
+  {
+    "uid": "SOL-2026-2",
+    "name": "UnsoundSpillInMutualRecursion",
+    "link": "https://blog.soliditylang.org/2026/07/09/unsound-spill-in-mutual-recursion-bug/",
+    "introduced": "0.7.2",
+    "fixed": "0.8.36",
+    "severity": "medium",
+    "conditions": {
+      "viaIR": true
+    }
+  },
+  {
+    "uid": "SOL-2026-1",
+    "name": "TransientStorageClearingHelperCollision",
+    "link": "https://blog.soliditylang.org/2026/02/18/transient-storage-clearing-helper-collision-bug/",
+    "introduced": "0.8.28",
+    "fixed": "0.8.34",
+    "severity": "high",
+    "conditions": {
+      "viaIR": true,
+      "evmVersion": ">=cancun"
+    }
+  },
+  {
+    "uid": "SOL-2025-1",
+    "name": "LostStorageArrayWriteOnSlotOverflow",
+    "link": "https://blog.soliditylang.org/2025/12/18/lost-storage-array-write-on-slot-overflow-bug/",
+    "introduced": "0.1.0",
+    "fixed": "0.8.32",
+    "severity": "low"
+  },
+  {
+    "uid": "SOL-2023-3",
+    "name": "VerbatimInvalidDeduplication",
+    "link": "https://blog.soliditylang.org/2023/11/08/verbatim-invalid-deduplication-bug/",
+    "introduced": "0.8.5",
+    "fixed": "0.8.23",
+    "severity": "low"
+  },
+  {
+    "uid": "SOL-2023-2",
+    "name": "FullInlinerNonExpressionSplitArgumentEvaluationOrder",
+    "link": "https://blog.soliditylang.org/2023/07/19/full-inliner-non-expression-split-argument-evaluation-order-bug/",
+    "introduced": "0.6.7",
+    "fixed": "0.8.21",
+    "severity": "low",
+    "conditions": {
+      "yulOptimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2023-1",
+    "name": "MissingSideEffectsOnSelectorAccess",
+    "link": "https://blog.soliditylang.org/2023/07/19/missing-side-effects-on-selector-access-bug/",
+    "introduced": "0.6.2",
+    "fixed": "0.8.21",
+    "severity": "low",
+    "conditions": {
+      "viaIR": false
+    }
+  },
+  {
+    "uid": "SOL-2022-7",
+    "name": "StorageWriteRemovalBeforeConditionalTermination",
+    "link": "https://blog.soliditylang.org/2022/09/08/storage-write-removal-before-conditional-termination/",
+    "introduced": "0.8.13",
+    "fixed": "0.8.17",
+    "severity": "medium/high",
+    "conditions": {
+      "yulOptimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2022-6",
+    "name": "AbiReencodingHeadOverflowWithStaticArrayCleanup",
+    "link": "https://blog.soliditylang.org/2022/08/08/calldata-tuple-reencoding-head-overflow-bug/",
+    "introduced": "0.5.8",
+    "fixed": "0.8.16",
+    "severity": "medium",
+    "conditions": {
+      "ABIEncoderV2": true
+    }
+  },
+  {
+    "uid": "SOL-2022-5",
+    "name": "DirtyBytesArrayToStorage",
+    "link": "https://blog.soliditylang.org/2022/06/15/dirty-bytes-array-to-storage-bug/",
+    "introduced": "0.0.1",
+    "fixed": "0.8.15",
+    "severity": "low"
+  },
+  {
+    "uid": "SOL-2022-4",
+    "name": "InlineAssemblyMemorySideEffects",
+    "link": "https://blog.soliditylang.org/2022/06/15/inline-assembly-memory-side-effects-bug/",
+    "introduced": "0.8.13",
+    "fixed": "0.8.15",
+    "severity": "medium",
+    "conditions": {
+      "yulOptimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2022-3",
+    "name": "DataLocationChangeInInternalOverride",
+    "link": "https://blog.soliditylang.org/2022/05/17/data-location-inheritance-bug/",
+    "introduced": "0.6.9",
+    "fixed": "0.8.14",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2022-2",
+    "name": "NestedCalldataArrayAbiReencodingSizeValidation",
+    "link": "https://blog.soliditylang.org/2022/05/17/calldata-reencode-size-check-bug/",
+    "introduced": "0.5.8",
+    "fixed": "0.8.14",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2022-1",
+    "name": "AbiEncodeCallLiteralAsFixedBytesBug",
+    "link": "https://blog.soliditylang.org/2022/03/16/encodecall-bug/",
+    "introduced": "0.8.11",
+    "fixed": "0.8.13",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2021-4",
+    "name": "UserDefinedValueTypesBug",
+    "link": "https://blog.soliditylang.org/2021/09/29/user-defined-value-types-bug/",
+    "introduced": "0.8.8",
+    "fixed": "0.8.9",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2021-3",
+    "name": "SignedImmutables",
+    "link": "https://blog.soliditylang.org/2021/09/29/signed-immutables-bug/",
+    "introduced": "0.6.5",
+    "fixed": "0.8.9",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2021-2",
+    "name": "ABIDecodeTwoDimensionalArrayMemory",
+    "link": "https://blog.soliditylang.org/2021/04/21/decoding-from-memory-bug/",
+    "introduced": "0.4.16",
+    "fixed": "0.8.4",
+    "conditions": {
+      "ABIEncoderV2": true
+    },
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2021-1",
+    "name": "KeccakCaching",
+    "link": "https://blog.soliditylang.org/2021/03/23/keccak-optimizer-bug/",
+    "fixed": "0.8.3",
+    "conditions": {
+      "optimizer": true
+    },
+    "severity": "medium"
+  },
+  {
+    "uid": "SOL-2020-11",
+    "name": "EmptyByteArrayCopy",
+    "link": "https://blog.soliditylang.org/2020/10/19/empty-byte-array-copy-bug/",
+    "fixed": "0.7.4",
+    "severity": "medium"
+  },
+  {
+    "uid": "SOL-2020-10",
+    "name": "DynamicArrayCleanup",
+    "link": "https://blog.soliditylang.org/2020/10/07/solidity-dynamic-array-cleanup-bug/",
+    "fixed": "0.7.3",
+    "severity": "medium"
+  },
+  {
+    "uid": "SOL-2020-9",
+    "name": "FreeFunctionRedefinition",
+    "introduced": "0.7.1",
+    "fixed": "0.7.2",
+    "severity": "low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-8",
+    "name": "UsingForCalldata",
+    "introduced": "0.6.9",
+    "fixed": "0.6.10",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-7",
+    "name": "MissingEscapingInFormatting",
+    "introduced": "0.5.14",
+    "fixed": "0.6.8",
+    "severity": "very low",
+    "conditions": {
+      "ABIEncoderV2": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-6",
+    "name": "ArraySliceDynamicallyEncodedBaseType",
+    "introduced": "0.6.0",
+    "fixed": "0.6.8",
+    "severity": "very low",
+    "conditions": {
+      "ABIEncoderV2": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-5",
+    "name": "ImplicitConstructorCallvalueCheck",
+    "introduced": "0.4.5",
+    "fixed": "0.6.8",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-4",
+    "name": "TupleAssignmentMultiStackSlotComponents",
+    "introduced": "0.1.6",
+    "fixed": "0.6.6",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-3",
+    "name": "MemoryArrayCreationOverflow",
+    "link": "https://blog.soliditylang.org/2020/04/06/memory-creation-overflow-bug/",
+    "introduced": "0.2.0",
+    "fixed": "0.6.5",
+    "severity": "low"
+  },
+  {
+    "uid": "SOL-2020-2",
+    "name": "privateCanBeOverridden",
+    "introduced": "0.3.0",
+    "fixed": "0.5.17",
+    "severity": "low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-1",
+    "name": "YulOptimizerRedundantAssignmentBreakContinue",
+    "introduced": "0.6.0",
+    "fixed": "0.6.1",
+    "severity": "medium",
+    "conditions": {
+      "yulOptimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2020-1",
+    "name": "YulOptimizerRedundantAssignmentBreakContinue0.5",
+    "introduced": "0.5.8",
+    "fixed": "0.5.16",
+    "severity": "low",
+    "conditions": {
+      "yulOptimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-10",
+    "name": "ABIEncoderV2LoopYulOptimizer",
+    "introduced": "0.5.14",
+    "fixed": "0.5.15",
+    "severity": "low",
+    "conditions": {
+      "ABIEncoderV2": true,
+      "optimizer": true,
+      "yulOptimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-9",
+    "name": "ABIEncoderV2CalldataStructsWithStaticallySizedAndDynamicallyEncodedMembers",
+    "introduced": "0.5.6",
+    "fixed": "0.5.11",
+    "severity": "low",
+    "conditions": {
+      "ABIEncoderV2": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-8",
+    "name": "SignedArrayStorageCopy",
+    "link": "https://blog.soliditylang.org/2019/06/25/solidity-storage-array-bugs/",
+    "introduced": "0.4.7",
+    "fixed": "0.5.10",
+    "severity": "low/medium"
+  },
+  {
+    "uid": "SOL-2019-7",
+    "name": "ABIEncoderV2StorageArrayWithMultiSlotElement",
+    "link": "https://blog.soliditylang.org/2019/06/25/solidity-storage-array-bugs/",
+    "introduced": "0.4.16",
+    "fixed": "0.5.10",
+    "severity": "low",
+    "conditions": {
+      "ABIEncoderV2": true
+    }
+  },
+  {
+    "uid": "SOL-2019-6",
+    "name": "DynamicConstructorArgumentsClippedABIV2",
+    "introduced": "0.4.16",
+    "fixed": "0.5.9",
+    "severity": "very low",
+    "conditions": {
+      "ABIEncoderV2": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-5",
+    "name": "UninitializedFunctionPointerInConstructor",
+    "introduced": "0.5.0",
+    "fixed": "0.5.8",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-5",
+    "name": "UninitializedFunctionPointerInConstructor_0.4.x",
+    "introduced": "0.4.5",
+    "fixed": "0.4.26",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-4",
+    "name": "IncorrectEventSignatureInLibraries",
+    "introduced": "0.5.0",
+    "fixed": "0.5.8",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-4",
+    "name": "IncorrectEventSignatureInLibraries_0.4.x",
+    "introduced": "0.3.0",
+    "fixed": "0.4.26",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2019-3",
+    "name": "ABIEncoderV2PackedStorage",
+    "link": "https://blog.soliditylang.org/2019/03/26/solidity-optimizer-and-abiencoderv2-bug/",
+    "introduced": "0.5.0",
+    "fixed": "0.5.7",
+    "severity": "low",
+    "conditions": {
+      "ABIEncoderV2": true
+    }
+  },
+  {
+    "uid": "SOL-2019-3",
+    "name": "ABIEncoderV2PackedStorage_0.4.x",
+    "link": "https://blog.soliditylang.org/2019/03/26/solidity-optimizer-and-abiencoderv2-bug/",
+    "introduced": "0.4.19",
+    "fixed": "0.4.26",
+    "severity": "low",
+    "conditions": {
+      "ABIEncoderV2": true
+    }
+  },
+  {
+    "uid": "SOL-2019-2",
+    "name": "IncorrectByteInstructionOptimization",
+    "link": "https://blog.soliditylang.org/2019/03/26/solidity-optimizer-and-abiencoderv2-bug/",
+    "introduced": "0.5.5",
+    "fixed": "0.5.7",
+    "severity": "very low",
+    "conditions": {
+      "optimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2019-1",
+    "name": "DoubleShiftSizeOverflow",
+    "link": "https://blog.soliditylang.org/2019/03/26/solidity-optimizer-and-abiencoderv2-bug/",
+    "introduced": "0.5.5",
+    "fixed": "0.5.6",
+    "severity": "low",
+    "conditions": {
+      "optimizer": true,
+      "evmVersion": ">=constantinople"
+    }
+  },
+  {
+    "uid": "SOL-2018-4",
+    "name": "ExpExponentCleanup",
+    "link": "https://blog.soliditylang.org/2018/09/13/solidity-bugfix-release/",
+    "fixed": "0.4.25",
+    "severity": "medium/high"
+  },
+  {
+    "uid": "SOL-2018-3",
+    "name": "EventStructWrongData",
+    "link": "https://blog.soliditylang.org/2018/09/13/solidity-bugfix-release/",
+    "introduced": "0.4.17",
+    "fixed": "0.4.25",
+    "severity": "very low"
+  },
+  {
+    "uid": "SOL-2018-2",
+    "name": "NestedArrayFunctionCallDecoder",
+    "link": "https://blog.soliditylang.org/2018/09/13/solidity-bugfix-release/",
+    "introduced": "0.1.4",
+    "fixed": "0.4.22",
+    "severity": "medium"
+  },
+  {
+    "uid": "SOL-2018-1",
+    "name": "OneOfTwoConstructorsSkipped",
+    "introduced": "0.4.22",
+    "fixed": "0.4.23",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2017-5",
+    "name": "ZeroFunctionSelector",
+    "fixed": "0.4.18",
+    "severity": "very low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2017-4",
+    "name": "DelegateCallReturnValue",
+    "introduced": "0.3.0",
+    "fixed": "0.4.15",
+    "severity": "low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2017-3",
+    "name": "ECRecoverMalformedInput",
+    "fixed": "0.4.14",
+    "severity": "medium",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2017-2",
+    "name": "SkipEmptyStringLiteral",
+    "fixed": "0.4.12",
+    "severity": "low",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2017-1",
+    "name": "ConstantOptimizerSubtraction",
+    "link": "https://blog.soliditylang.org/2017/05/03/solidity-optimizer-bug/",
+    "fixed": "0.4.11",
+    "severity": "low",
+    "conditions": {
+      "optimizer": true
+    }
+  },
+  {
+    "uid": "SOL-2016-11",
+    "name": "IdentityPrecompileReturnIgnored",
+    "severity": "low",
+    "fixed": "0.4.7",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-10",
+    "name": "OptimizerStateKnowledgeNotResetForJumpdest",
+    "severity": "medium",
+    "introduced": "0.4.5",
+    "fixed": "0.4.6",
+    "conditions": {
+      "optimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-9",
+    "name": "HighOrderByteCleanStorage",
+    "link": "https://blog.soliditylang.org/2016/11/01/security-alert-solidity-variables-can-overwritten-storage/",
+    "severity": "high",
+    "introduced": "0.1.6",
+    "fixed": "0.4.4"
+  },
+  {
+    "uid": "SOL-2016-8",
+    "name": "OptimizerStaleKnowledgeAboutSHA3",
+    "severity": "medium",
+    "fixed": "0.4.3",
+    "conditions": {
+      "optimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-7",
+    "name": "LibrariesNotCallableFromPayableFunctions",
+    "severity": "low",
+    "introduced": "0.4.0",
+    "fixed": "0.4.2",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-6",
+    "name": "SendFailsForZeroEther",
+    "severity": "low",
+    "fixed": "0.4.0",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-5",
+    "name": "DynamicAllocationInfiniteLoop",
+    "severity": "low",
+    "fixed": "0.3.6",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-4",
+    "name": "OptimizerClearStateOnCodePathJoin",
+    "severity": "low",
+    "fixed": "0.3.6",
+    "conditions": {
+      "optimizer": true
+    },
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-3",
+    "name": "CleanBytesHigherOrderBits",
+    "severity": "medium/high",
+    "fixed": "0.3.3",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-2",
+    "name": "ArrayAccessCleanHigherOrderBits",
+    "severity": "medium/high",
+    "fixed": "0.3.1",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  },
+  {
+    "uid": "SOL-2016-1",
+    "name": "AncientCompiler",
+    "severity": "high",
+    "fixed": "0.3.0",
+    "link": "https://github.com/ethereum/solidity/blob/develop/docs/bugs.json"
+  }
+]

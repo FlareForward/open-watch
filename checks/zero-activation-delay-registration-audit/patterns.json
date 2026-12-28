@@ -1,0 +1,68 @@
+{
+  "schema": "zero-activation-delay-registration-audit.patterns.v1",
+  "heuristics": [
+    {
+      "id": "ZAD-001",
+      "check": "Zero activation or validity delay assignment",
+      "regex_or_heuristic": "\\b(?:[A-Za-z0-9_]*(?:DELAY|VALIDITY|WINDOW)|activationDelay|challengePeriod|timelock)\\b[^;=]*=\\s*0\\b",
+      "severity": "HIGH when privileged registry terms co-occur, otherwise MEDIUM",
+      "why": "A zero timing parameter can make a newly trusted role usable immediately."
+    },
+    {
+      "id": "ZAD-002",
+      "check": "Zero delay in prover or attestor registry context",
+      "regex_or_heuristic": "zero-delay assignment plus prover|attestor|validator|oracle|guardian|signer|keeper|instance|registry|SGX within the same file or nearby lines",
+      "severity": "HIGH",
+      "why": "Privileged registries need a latency window before new members can affect consensus, messages, checkpoints, or funds."
+    },
+    {
+      "id": "ZAD-003",
+      "check": "Same-function register then consume",
+      "regex_or_heuristic": "function body contains register|add|attest|enroll|authorize|setTrusted before checkpoint|process|verify|release|execute|consume",
+      "severity": "HIGH when paired with zero delay",
+      "why": "The dangerous shape is atomic role grant followed by privileged use."
+    },
+    {
+      "id": "ZAD-004",
+      "check": "Missing timestamp activation gate",
+      "regex_or_heuristic": "privileged use lacks block.timestamp >= registeredAt + delay or activationAt check",
+      "severity": "HIGH when paired with zero delay",
+      "why": "A declared delay does nothing unless enforced before the privileged action."
+    },
+    {
+      "id": "ZAD-005",
+      "check": "Missing block-number activation gate",
+      "regex_or_heuristic": "privileged use lacks block.number > registeredBlock + delayBlocks or equivalent",
+      "severity": "HIGH when paired with zero delay",
+      "why": "Block-based activation windows must also prevent same-block usage."
+    },
+    {
+      "id": "ZAD-006",
+      "check": "Delay variable declared but unused at use site",
+      "regex_or_heuristic": "delay/challenge/timelock variable exists but no require/assert/revert guard references it near verify/checkpoint/process/release",
+      "severity": "MEDIUM, HIGH with zero value and registry context",
+      "why": "A delay constant is cosmetic if the privileged use path never enforces it."
+    },
+    {
+      "id": "ZAD-007",
+      "check": "Zero challenge period",
+      "regex_or_heuristic": "\\bchallengePeriod\\b[^;=]*=\\s*0\\b",
+      "severity": "HIGH when validator/prover/attestor context exists",
+      "why": "A zero challenge period removes the response window for fraudulent privileged activation."
+    },
+    {
+      "id": "ZAD-008",
+      "check": "Zero timelock or activation window",
+      "regex_or_heuristic": "\\b(?:timelock|activationWindow|validityWindow)\\b[^;=]*=\\s*0\\b",
+      "severity": "HIGH when it gates privileged-role activation",
+      "why": "Timelocks and windows are often the only latency separating trust grant from trust use."
+    },
+    {
+      "id": "ZAD-009",
+      "check": "Setter permits zero delay",
+      "regex_or_heuristic": "function set.*(?:Delay|Challenge|Timelock|Window).* without require(newValue > 0)",
+      "severity": "MEDIUM",
+      "why": "A non-zero deployment can regress to zero if administrative setters allow it."
+    }
+  ]
+}

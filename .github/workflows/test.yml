@@ -1,0 +1,71 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  stdlib:
+    name: Standard library on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version:
+          - "3.10"
+          - "3.13"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests without optional tools
+        env:
+          OPENWATCH_SLITHER_PYTHON: ${{ runner.temp }}/openwatch-no-tools/python
+          OPENWATCH_SOLC: ${{ runner.temp }}/openwatch-no-tools/solc
+        run: |
+          mkdir -p "$OPENWATCH_SOLC"
+          make test
+
+  full:
+    name: Full test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the optional source tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools_directory="$RUNNER_TEMP/openwatch-tools"
+          compiler_directory="$(python3 -c 'from pathlib import Path; print(Path.home() / ".solc-select")')"
+          python3 -m venv "$tools_directory"
+          PIP_DISABLE_PIP_VERSION_CHECK=1 "$tools_directory/bin/python" -m pip install slither-analyzer==0.11.6 solc-select==1.2.0
+          "$tools_directory/bin/solc-select" install 0.8.24 0.8.30 0.8.34
+          printf '%s\n' "OPENWATCH_SLITHER_PYTHON=$tools_directory/bin/python" >> "$GITHUB_ENV"
+          printf '%s\n' "OPENWATCH_SOLC=$compiler_directory/artifacts" >> "$GITHUB_ENV"
+      - name: Run tests with optional tools
+        run: make test
+
+  action-smoke:
+    name: Action smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the local action
+        uses: ./
+        with:
+          path: checks
+          enforce: "false"
+      - name: Check the source result count
+        run: python3 -c "import json; assert len(json.load(open('openwatch-source-checks.json', encoding='utf-8'))['checks']) == 68"

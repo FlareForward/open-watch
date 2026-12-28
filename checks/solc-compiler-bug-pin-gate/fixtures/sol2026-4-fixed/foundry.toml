@@ -1,0 +1,6 @@
+[profile.default]
+solc_version = "0.8.37"
+via_ir = true
+optimizer = false
+evm_version = "cancun"
+

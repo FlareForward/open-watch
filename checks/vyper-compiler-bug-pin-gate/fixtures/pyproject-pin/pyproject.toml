@@ -1,0 +1,2 @@
+[project]
+dependencies = ["vyper==0.4.1"]

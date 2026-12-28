@@ -1,0 +1,25 @@
+# Addresses below are deliberately fake and appear only in offline tests.
+0x1111111111111111111111111111111111111111 synthetic test address
+0x2222222222222222222222222222222222222222 synthetic test address
+0x3333333333333333333333333333333333333333 synthetic test address
+0x4444444444444444444444444444444444444444 synthetic test address
+0x5555555555555555555555555555555555555555 synthetic test address
+0x6666666666666666666666666666666666666666 synthetic test address
+0x7777777777777777777777777777777777777777 synthetic test address
+0x8888888888888888888888888888888888888888 synthetic test address
+
+# Public mainnet contracts used as the live test set, one per color. Each line states the setup the tool reads from chain.
+0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 public ethereum contract, not a proxy, no admin (GREEN live target)
+0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B public ethereum proxy behind a 48-hour timelock (GREEN live target)
+0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1 public ethereum proxy behind a 2-of-2 multisig, no timelock (YELLOW live target)
+0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 public ethereum proxy whose admin is an address with no code (RED live target)
+
+# Well-known burn address with no code, used as the no-code example in tests.
+0x000000000000000000000000000000000000dEaD burn address, no code (no-code example)
+
+# Public Safe singletons used by the key check.
+0xd9db270c1b5e3bd161e8c8503c55ceabee709552 public 1.3.0 Safe singleton
+0x3e5c63644e683549055b9be8653de26e0b4cd36e public 1.3.0 SafeL2 singleton
+0x41675c099f32341bf84bfc5382af534df5c7461a public 1.4.1 Safe singleton
+0x29fcb43b46531bca003ddc8fcb67ffe91900c762 public 1.4.1 SafeL2 singleton
+0xedd160febbd92e350d4d398fb636302fccd67c7e public 1.5.0 Safe singleton

@@ -1,0 +1,26 @@
+[
+  {
+    "chain": "ethereum",
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "expect_color": "GREEN",
+    "note": "A plain contract with no proxy and no admin. Nobody can replace its code."
+  },
+  {
+    "chain": "ethereum",
+    "address": "0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B",
+    "expect_color": "GREEN",
+    "note": "A Compound-style proxy whose admin is a timelock with a 48-hour delay."
+  },
+  {
+    "chain": "ethereum",
+    "address": "0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
+    "expect_color": "YELLOW",
+    "note": "An EIP-1967 proxy whose proxy admin is owned by a 2-of-2 multisig with no timelock in front of it."
+  },
+  {
+    "chain": "ethereum",
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "expect_color": "RED",
+    "note": "A ZeppelinOS-style proxy whose admin slot holds an address with no code: one key."
+  }
+]

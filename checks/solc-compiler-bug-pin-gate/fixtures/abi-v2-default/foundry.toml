@@ -1,0 +1,5 @@
+[profile.default]
+solc_version = "0.8.3"
+via_ir = false
+optimizer = false
+evm_version = "istanbul"

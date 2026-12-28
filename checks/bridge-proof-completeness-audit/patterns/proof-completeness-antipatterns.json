@@ -1,0 +1,133 @@
+{
+  "schema": "bridge-proof-completeness-antipatterns.v1",
+  "flare_fdc_specific": {
+    "principle": "An FDC attestation payload is only an external claim until IFdcVerification.verifyAttestation or an equivalent trusted verifier gates the action that consumes it.",
+    "must_check": [
+      "verifyAttestation return value is required before any attestation-derived state change or value release",
+      "the attestation proof is bound to the expected attestation type, voting round or root, source identity, target consumer, payload hash, and replay domain",
+      "decoded attestation structs are never trusted just because abi.decode succeeded"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "proof_param_unverified",
+      "class": "proof_absent_acceptance",
+      "heuristic-name": "proof_param_reaches_sink_without_verify_gate",
+      "severity": "critical",
+      "why": "A proof-shaped parameter is accepted by a state-changing function, but no verifier call that references that proof gates the sink.",
+      "remediation": "Require a verifier result over that proof before the sink, and fail closed when verification fails."
+    },
+    {
+      "id": "verify_return_ignored",
+      "class": "ungated_verifier_result",
+      "regex": "(?m)^\\s*(?:MerkleProof\\.)?(?:verify|verifyMerkleProof|verifyAttestation)\\s*\\([^;]+\\)\\s*;",
+      "severity": "critical",
+      "why": "Verifier success is called as a side effect and its return value is ignored, so invalid proofs may continue to the sink.",
+      "remediation": "Wrap the verifier call in require/assert or assign the return value and require it before the sink."
+    },
+    {
+      "id": "missing_source_root_binding",
+      "class": "root_trust_gap",
+      "heuristic-name": "verify_call_without_trusted_root_argument",
+      "severity": "high",
+      "why": "A Merkle or attestation proof is checked without an obvious trusted source root, light-client state, relay state, or stored attestation root.",
+      "remediation": "Verify against a root loaded from authenticated bridge/light-client/FDC state, not calldata or a local constant chosen by the caller."
+    },
+    {
+      "id": "incomplete_preimage",
+      "class": "domain_separation_gap",
+      "heuristic-name": "leaf_hash_missing_required_domain_fields",
+      "severity": "high",
+      "why": "The proven leaf/message hash appears to omit one or more domain fields: message type, target, calldata, source chain id, destination chain id, or nonce.",
+      "remediation": "Hash the full message preimage, including type, target, calldata hash, source chain id, destination chain id, nonce, and application domain."
+    },
+    {
+      "id": "proof_optional_codepath",
+      "class": "bypassable_proof_gate",
+      "heuristic-name": "proof_length_branch_can_reach_sink_without_verify",
+      "severity": "critical",
+      "why": "Verification is conditional on proof presence or a flag, leaving another branch that can reach the state-changing sink.",
+      "remediation": "Make proof verification mandatory for every proof-gated sink; remove empty-proof or trusted-fast-path bypasses."
+    },
+    {
+      "id": "replay_nonce_absent",
+      "class": "replay_protection_gap",
+      "heuristic-name": "proof_gated_sink_without_consumed_nonce_or_message_hash",
+      "severity": "high",
+      "why": "A valid proof can be replayed if consumed nonces or processed message hashes are not checked and marked before the sink.",
+      "remediation": "Require an unconsumed nonce/message hash, mark it consumed before external calls, and include the nonce in the proven preimage."
+    },
+    {
+      "id": "attestation_struct_trusted_without_verify",
+      "class": "flare_fdc_attestation_trust_gap",
+      "heuristic-name": "decoded_attestation_used_without_verify_attestation_gate",
+      "severity": "critical",
+      "why": "A decoded Flare FDC-style attestation struct is read as trusted data without a prior verifyAttestation gate.",
+      "remediation": "Call IFdcVerification.verifyAttestation and require success before using any attestation-derived field."
+    },
+    {
+      "id": "caller_supplied_root",
+      "class": "root_trust_gap",
+      "heuristic-name": "caller_supplied_root_used_as_verifier_root",
+      "severity": "high",
+      "why": "A proof root appears to be supplied by the caller in the same function that verifies the proof.",
+      "remediation": "Load roots from trusted bridge, light-client, relay, or FDC verification state."
+    },
+    {
+      "id": "calldata_message_not_bound_to_leaf",
+      "class": "domain_separation_gap",
+      "heuristic-name": "sink_uses_calldata_not_in_leaf_preimage",
+      "severity": "high",
+      "why": "The sink consumes target/calldata/message fields that do not appear to be included in the proven leaf hash.",
+      "remediation": "Bind every field used by the sink into the leaf preimage and verify that leaf before execution."
+    },
+    {
+      "id": "external_call_before_nonce_mark",
+      "class": "replay_protection_gap",
+      "heuristic-name": "external_sink_precedes_processed_mark",
+      "severity": "medium",
+      "why": "The replay guard appears to be marked after an external call, leaving reentrancy or partial replay risk.",
+      "remediation": "Check and mark processed message state before external calls."
+    },
+    {
+      "id": "try_catch_verify_swallow",
+      "class": "bypassable_proof_gate",
+      "regex": "(?s)try\\s+[^{}]*(?:verify|verifyAttestation|verifyMerkleProof)[^{]*\\{[^}]*\\}\\s*catch\\s*\\{\\s*\\}",
+      "severity": "critical",
+      "why": "Verifier failure is swallowed by an empty catch, which may allow the function to continue toward the sink.",
+      "remediation": "Revert on verifier failure and do not continue execution after a failed proof check."
+    },
+    {
+      "id": "bool_verify_default_true",
+      "class": "ungated_verifier_result",
+      "regex": "(?s)bool\\s+\\w+\\s*=\\s*true\\s*;.*(?:verify|verifyAttestation|verifyMerkleProof)",
+      "severity": "medium",
+      "why": "A verifier gate initialized to true can fail open if later assignment is conditional or skipped.",
+      "remediation": "Initialize verifier state to false and set it true only from a successful verifier result."
+    },
+    {
+      "id": "trusted_forwarder_without_proof_domain",
+      "class": "domain_separation_gap",
+      "heuristic-name": "trusted_transport_function_with_proof_context",
+      "severity": "medium",
+      "why": "A relayer or keeper path can hide a missing proof domain check if the proof does not bind source, destination, and target.",
+      "remediation": "Treat relayers as transports only; require cryptographic proof domain binding at the consumer."
+    },
+    {
+      "id": "signature_or_proof_either_or",
+      "class": "bypassable_proof_gate",
+      "regex": "(?s)(?:if|require)\\s*\\([^)]*(?:signature|sig)[^)]*\\|\\|[^)]*(?:proof|merkleProof)[^)]*\\)",
+      "severity": "high",
+      "why": "An either/or signature-proof gate may allow a weaker authorization path to bypass source-chain proof completeness.",
+      "remediation": "Separate authorization from source proof. Require source proof for proof-gated state, then require any additional authorization independently."
+    },
+    {
+      "id": "fdc_round_or_type_unchecked",
+      "class": "flare_fdc_attestation_trust_gap",
+      "heuristic-name": "verify_attestation_without_attestation_type_or_round_check",
+      "severity": "medium",
+      "why": "FDC verification alone is incomplete if the consumer does not constrain the expected attestation type, voting round, or finality domain.",
+      "remediation": "After verifyAttestation succeeds, require the expected attestation type, source id, round/finality window, and payload schema before action."
+    }
+  ]
+}

@@ -1,0 +1,4670 @@
+{
+ "positive/AliasLocal.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "AliasRouter",
+   "function": "forward",
+   "line": 21,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(data);",
+   "spender_evidence": [
+    "AliasRouter.forward: pulls tokens with transferFrom(msg.sender, ...)",
+    "AliasRouter.reverse: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "AliasRouter",
+   "function": "reverse",
+   "line": 29,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "AliasRouter.forward: pulls tokens with transferFrom(msg.sender, ...)",
+    "AliasRouter.reverse: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/AllowlistSelectorMappingGaps.sol": [
+  {
+   "call": ".call",
+   "contract": "OpenTargetRouter",
+   "function": "bridge",
+   "line": 19,
+   "partial_constraints": [
+    "selmap"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OpenTargetRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SelfServiceSelectorRouter",
+   "function": "bridge",
+   "line": 39,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SelfServiceSelectorRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/ApertureRouter.sol": [
+  {
+   "call": ".call",
+   "contract": "ApertureRouter",
+   "function": "execute",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureRouter.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/ApertureSingleCheck.sol": [
+  {
+   "call": ".call",
+   "contract": "ApertureTokenIn",
+   "function": "execute",
+   "line": 19,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureTokenIn.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApertureTokenOut",
+   "function": "execute",
+   "line": 31,
+   "partial_constraints": [
+    "tok:tokenOut"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureTokenOut.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApertureStateToken",
+   "function": "execute",
+   "line": 52,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureStateToken.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApertureLocalToken",
+   "function": "execute",
+   "line": 64,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureLocalToken.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApertureTargetIsToken",
+   "function": "execute",
+   "line": 75,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApertureTargetIsToken.execute: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/ApprovalHolderControlFlowControls.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternReassignControls",
+   "function": "aliasesAfterGuard",
+   "line": 24,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = b.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternReassignControls.aliasesAfterGuard: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.afterLoop: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.assemblyBeforeGuard: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternReassignControls",
+   "function": "afterLoop",
+   "line": 29,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "for (uint256 i; i < data.length; ++i) { (bool ok,) = target.call(data[i]); require(ok); }",
+   "spender_evidence": [
+    "ControlFlowPatternReassignControls.aliasesAfterGuard: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.afterLoop: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.assemblyBeforeGuard: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternReassignControls",
+   "function": "assemblyBeforeGuard",
+   "line": 36,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data[32:]); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternReassignControls.aliasesAfterGuard: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.afterLoop: pulls tokens with transferFrom(msg.sender, ...)",
+    "ControlFlowPatternReassignControls.assemblyBeforeGuard: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternOverloadGuard",
+   "function": "exec",
+   "line": 78,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternOverloadGuard.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".delegatecall",
+   "contract": "ControlFlowPatternDelegateGuarded",
+   "function": "exec",
+   "line": 96,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.delegatecall(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternDelegateGuarded.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a delegatecall to a target on a list, with call data the caller writes, so a listed contract's code runs as this contract and any caller can make it use the approvals and funds held here; read the code of every list entry."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternFreeGuarded",
+   "function": "control_flow_patternFreeGuarded",
+   "line": 100,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "function control_flow_patternFreeGuarded(address target, bytes memory data) { (bool ok,) = target.call(data); require(ok); }",
+   "spender_evidence": [
+    "ControlFlowPatternFreeGuarded.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ControlFlowPatternModifierGuarded",
+   "function": "hook",
+   "line": 115,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternModifierGuarded.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/ApprovalHolderControlFlowPatterns.sol": [
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternWhileWrapped",
+   "function": "exec",
+   "line": 16,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternWhileWrapped.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": "assembly call",
+   "contract": "ControlFlowPatternAsmVictimPull",
+   "function": "exec",
+   "line": 31,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "if iszero(call(gas(), token, 0, m, 100, 0, 32)) { revert(0, 0) }",
+   "spender_evidence": [
+    "ControlFlowPatternAsmVictimPull.evidence: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `assembly call` where assembly call target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternLoopUnguarded",
+   "function": "exec",
+   "line": 40,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = targets[i].call(data[i]); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternLoopUnguarded.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternConditionalAsm",
+   "function": "exec",
+   "line": 50,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternConditionalAsm.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternConditionalFalse",
+   "function": "exec",
+   "line": 59,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternConditionalFalse.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternTokenRegistryShape",
+   "function": "exec",
+   "line": 69,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternTokenRegistryShape.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternWrongStatePolarity",
+   "function": "exec",
+   "line": 79,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternWrongStatePolarity.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ControlFlowPatternMutableInitializedSelectors",
+   "function": "exec",
+   "line": 91,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "ControlFlowPatternMutableInitializedSelectors.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/ApprovalHolderTransferControls.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "TransferPatternStableGuard",
+   "function": "exec",
+   "line": 102,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternControlHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "TransferPatternRealRevert",
+   "function": "exec",
+   "line": 113,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternControlHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "TransferPatternDominatingRevert",
+   "function": "exec",
+   "line": 127,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternControlHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "TransferPatternEntryReturn",
+   "function": "exec",
+   "line": 138,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternControlHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/ApprovalHolderTransferPatterns.sol": [
+  {
+   "call": ".call",
+   "contract": "TransferPatternSingleTokenCheck",
+   "function": "exec",
+   "line": 28,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternSingleTokenCheck.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternLibraryPull",
+   "function": "exec",
+   "line": 46,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternLibraryPull.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternSenderAlias",
+   "function": "exec",
+   "line": 59,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternSenderAlias.deposit: pulls tokens with transferFrom(msg.sender, ...) through the local `payer`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternPermit2",
+   "function": "exec",
+   "line": 74,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternPermit2.exec: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternReassignedGuard",
+   "function": "exec",
+   "line": 94,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data[32:]);",
+   "spender_evidence": [
+    "TransferPatternHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternStringRevert",
+   "function": "exec",
+   "line": 105,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternNestedRevert",
+   "function": "exec",
+   "line": 118,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferPatternHelperReturn",
+   "function": "exec",
+   "line": 133,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferPatternHolder.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/AsmLocals.sol": [
+  {
+   "call": "assembly call",
+   "contract": "AsmLocalsRouter",
+   "function": "dataOnly",
+   "line": 22,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "let ok := call(gas(), t, 0, p, mload(data), 0, 0)",
+   "spender_evidence": [
+    "AsmLocalsRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `assembly call` where assembly call input derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": "assembly call",
+   "contract": "AsmLocalsRouter",
+   "function": "targetOnly",
+   "line": 30,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "let ok := call(gas(), t, 0, 0x80, 0x44, 0, 0)",
+   "spender_evidence": [
+    "AsmLocalsRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `assembly call` where assembly call target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": "assembly call",
+   "contract": "AsmLocalsRouter",
+   "function": "oneLine",
+   "line": 36,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "assembly { let t := target let ok := call(gas(), t, 0, 0x80, 0x44, 0, 0) }",
+   "spender_evidence": [
+    "AsmLocalsRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `assembly call` where assembly call target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/AssemblyCall.sol": [
+  {
+   "call": "assembly call",
+   "contract": "AsmRouter",
+   "function": "exec",
+   "line": 20,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "let ok := call(gas(), target, 0, add(data, 32), mload(data), 0, 0)",
+   "spender_evidence": [
+    "AsmRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `assembly call` where assembly call target derives from a parameter and assembly call input derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/AssemblyGuarded.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "GuardedAsm",
+   "function": "exec",
+   "line": 24,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "let ok := call(gas(), target, 0, add(data, 32), mload(data), 0, 0)",
+   "spender_evidence": [
+    "GuardedAsm.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/AssemblyListedTargetBuffers.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "LiteralOffsetCopy",
+   "function": "bridge",
+   "line": 22,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, 0, data.length, 0, 0)",
+   "spender_evidence": [
+    "LiteralOffsetCopy.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "AliasedBufferCopy",
+   "function": "bridge",
+   "line": 42,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, data.length, 0, 0)",
+   "spender_evidence": [
+    "AliasedBufferCopy.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "SplitBlockCopy",
+   "function": "bridge",
+   "line": 63,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, calldatasize(), 0, 0)",
+   "spender_evidence": [
+    "SplitBlockCopy.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "HandWrittenWords",
+   "function": "bridge",
+   "line": 85,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, 100, 0, 0)",
+   "spender_evidence": [
+    "HandWrittenWords.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "MemoryCopy",
+   "function": "bridge",
+   "line": 104,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, mload(data), 0, 0)",
+   "spender_evidence": [
+    "MemoryCopy.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "ScratchWords",
+   "function": "bridge",
+   "line": 125,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, 0x00, 0x64, 0, 0)",
+   "spender_evidence": [
+    "ScratchWords.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "LowBytesRead",
+   "function": "bridge",
+   "line": 143,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, 0x1c, 0x04, 0, 0)",
+   "spender_evidence": [
+    "LowBytesRead.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "NamedOffsetRead",
+   "function": "bridge",
+   "line": 162,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, start, data.length, 0, 0)",
+   "spender_evidence": [
+    "NamedOffsetRead.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "LoadedWord",
+   "function": "bridge",
+   "line": 182,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, 32, 0, 0)",
+   "spender_evidence": [
+    "LoadedWord.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/BlocklistOnly.sol": [
+  {
+   "call": ".call",
+   "contract": "BlockRouter",
+   "function": "swap",
+   "line": 19,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "BlockRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/BooleanLogic.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LogicRouter",
+   "function": "viaAnd",
+   "line": 21,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LogicRouter.viaAnd: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaOr: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaNegatedAnd: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LogicRouter",
+   "function": "viaOr",
+   "line": 28,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LogicRouter.viaAnd: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaOr: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaNegatedAnd: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LogicRouter",
+   "function": "viaNegatedAnd",
+   "line": 35,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LogicRouter.viaAnd: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaOr: pulls tokens with transferFrom(msg.sender, ...)",
+    "LogicRouter.viaNegatedAnd: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/CallForms.sol": [
+  {
+   "call": "AddressUpgradeable.functionCall",
+   "contract": "UpgradeableLib",
+   "function": "run",
+   "line": 46,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "AddressUpgradeable.functionCall(target, data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `AddressUpgradeable.functionCall` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": "AddressUpgradeable.functionCallWithValue",
+   "contract": "UpgradeableLib",
+   "function": "runValue",
+   "line": 50,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "AddressUpgradeable.functionCallWithValue(target, data, msg.value);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `AddressUpgradeable.functionCallWithValue` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": "addrlib.functionCall",
+   "contract": "LowerLib",
+   "function": "run",
+   "line": 56,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "addrlib.functionCall(target, data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `addrlib.functionCall` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".functionCall",
+   "contract": "UsingForUpperVar",
+   "function": "run",
+   "line": 71,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "Router.functionCall(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.functionCall` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "Overloaded",
+   "function": "execute",
+   "line": 82,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MsgDataTarget",
+   "function": "exec",
+   "line": 89,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(msg.data[36:]);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MsgDataFallback",
+   "function": "fallback",
+   "line": 102,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = implementation.call(msg.data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MsgDataLocal",
+   "function": "exec",
+   "line": 116,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = implementation.call(forwarded);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "SpacedValueBlock",
+   "function": "exec",
+   "line": 124,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call{value: msg.value}",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".functionCall",
+   "contract": "UsingForFileConstant",
+   "function": "run",
+   "line": 134,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "Impl.functionCall(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.functionCall` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/ContractLevel.sol": [
+  {
+   "call": ".call",
+   "contract": "DedupBase",
+   "function": "exec",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "DedupBase.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "NftChild",
+   "function": "exec",
+   "line": 47,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "NftChild.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocChild",
+   "function": "exec",
+   "line": 60,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 54)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ModChild",
+   "function": "exec",
+   "line": 85,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ModBase.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "AbstractHooks",
+   "function": "exec",
+   "line": 101,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "AbstractHooks.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ModStructChild",
+   "function": "exec",
+   "line": 124,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ModStruct.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ModifierPull",
+   "function": "exec",
+   "line": 139,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ModifierPull.pulling: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/DefaultVisibility.sol": [
+  {
+   "call": ".call",
+   "contract": "OldStyle",
+   "function": "exec",
+   "line": 27,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "require(target.call(data));",
+   "spender_evidence": [
+    "OldStyle.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "OldStyle",
+   "function": "viaCondition",
+   "line": 32,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "if (!allowedTargets[target] || !target.call(data)) {",
+   "spender_evidence": [
+    "OldStyle.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/DocOnlySpender.sol": [
+  {
+   "call": ".call",
+   "contract": "Zap",
+   "function": "forward",
+   "line": 16,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call{value: msg.value}(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 14)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/DocPhrases.sol": [
+  {
+   "call": ".call",
+   "contract": "DocA",
+   "function": "forward",
+   "line": 16,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 14)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocB",
+   "function": "forward",
+   "line": 24,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 22)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocC",
+   "function": "forward",
+   "line": 32,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 30)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocD",
+   "function": "forward",
+   "line": 40,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 38)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocE",
+   "function": "forward",
+   "line": 48,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 46)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocF",
+   "function": "forward",
+   "line": 56,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 54)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocG",
+   "function": "forward",
+   "line": 64,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 62)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocH",
+   "function": "forward",
+   "line": 72,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 70)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DocI",
+   "function": "forward",
+   "line": 80,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 78)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/DrainVariants.sol": [
+  {
+   "call": ".call",
+   "contract": "DrainVariants",
+   "function": "approveAny",
+   "line": 29,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = token.call(abi.encodeWithSelector(IERC20.approve.selector, spender, amt));",
+   "spender_evidence": [
+    "DrainVariants.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "DrainVariants",
+   "function": "pullNft",
+   "line": 34,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = collection.call(abi.encodeWithSelector(IERC721.safeTransferFrom.selector, victim, msg.sender, id));",
+   "spender_evidence": [
+    "DrainVariants.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/EncodeSelectorTainted.sol": [
+  {
+   "call": ".call",
+   "contract": "SelectorRouter",
+   "function": "trade",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(abi.encodeWithSelector(sel, amt));",
+   "spender_evidence": [
+    "SelectorRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/EncodeVariants.sol": [
+  {
+   "call": ".call",
+   "contract": "EncodeRouter",
+   "function": "viaPacked",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(abi.encodePacked(sel, amt));",
+   "spender_evidence": [
+    "EncodeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "EncodeRouter",
+   "function": "viaConcat",
+   "line": 30,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(bytes.concat(sel, word));",
+   "spender_evidence": [
+    "EncodeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "EncodeRouter",
+   "function": "viaSignature",
+   "line": 35,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(abi.encodeWithSignature(sig, amt));",
+   "spender_evidence": [
+    "EncodeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "EncodeRouter",
+   "function": "viaEncodeCall",
+   "line": 40,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = token.call(abi.encodeCall(IERC20.transferFrom, (victim, msg.sender, amt)));",
+   "spender_evidence": [
+    "EncodeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/FromParamPull.sol": [
+  {
+   "call": ".call",
+   "contract": "PullAndCall",
+   "function": "run",
+   "line": 16,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PullAndCall.run: pulls tokens from caller-supplied `from`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/GuardAfterCall.sol": [
+  {
+   "call": ".call",
+   "contract": "LateRouter",
+   "function": "swap",
+   "line": 18,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LateRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/GuardEnclosesCall.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "NestRouter",
+   "function": "swap",
+   "line": 21,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call{value: value}(data);",
+   "spender_evidence": [
+    "NestRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/GuardForms.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "NestedMapping",
+   "function": "exec",
+   "line": 36,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ParenAnd",
+   "function": "exec",
+   "line": 44,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ParenAnd",
+   "function": "execWhole",
+   "line": 50,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RegistryArgs",
+   "function": "prefix",
+   "line": 60,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RegistryArgs",
+   "function": "suffix",
+   "line": 66,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RegistryArgs",
+   "function": "both",
+   "line": 72,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LateState",
+   "function": "exec",
+   "line": 85,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LateState.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ViewHelperChain",
+   "function": "exec",
+   "line": 107,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ViewHelperParens",
+   "function": "exec",
+   "line": 123,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ViewHelperParens",
+   "function": "execNegated",
+   "line": 129,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "HelperDepth",
+   "function": "exec",
+   "line": 157,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "HelperCycle",
+   "function": "exec",
+   "line": 175,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "CompactOr",
+   "function": "exec",
+   "line": 184,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RevertForms",
+   "function": "viaHelper",
+   "line": 199,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RevertForms",
+   "function": "viaMainReturn",
+   "line": 208,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "AliasChain",
+   "function": "exec",
+   "line": 220,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = c.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SpacedModifier",
+   "function": "exec",
+   "line": 254,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "NestedThenRevert",
+   "function": "exec",
+   "line": 268,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "UnnamedViewParam",
+   "function": "exec",
+   "line": 281,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/GuardInOtherBranch.sol": [
+  {
+   "call": ".call",
+   "contract": "BranchRouter",
+   "function": "swap",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "BranchRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaConditionalHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaNestedRevert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "BranchRouter",
+   "function": "viaConditionalHelper",
+   "line": 32,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "BranchRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaConditionalHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaNestedRevert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "BranchRouter",
+   "function": "viaNestedRevert",
+   "line": 41,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "BranchRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaConditionalHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "BranchRouter.viaNestedRevert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/GuardOnOtherExpr.sol": [
+  {
+   "call": ".call",
+   "contract": "OtherRouter",
+   "function": "swap",
+   "line": 33,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OtherRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaSelectorHelperWrongArg: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "OtherRouter",
+   "function": "viaModifier",
+   "line": 39,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OtherRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaSelectorHelperWrongArg: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "OtherRouter",
+   "function": "viaHelper",
+   "line": 46,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OtherRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaSelectorHelperWrongArg: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "OtherRouter",
+   "function": "viaSelectorHelperWrongArg",
+   "line": 53,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OtherRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "OtherRouter.viaSelectorHelperWrongArg: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/GuardSoundness.sol": [
+  {
+   "call": ".call",
+   "contract": "ReassignAfterGuard",
+   "function": "exec",
+   "line": 32,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data[32:]);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "StringRevert",
+   "function": "exec",
+   "line": 43,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "NestedRevert",
+   "function": "exec",
+   "line": 56,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperEarlyReturn",
+   "function": "exec",
+   "line": 71,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperAfterCall",
+   "function": "exec",
+   "line": 79,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperClosedBlock",
+   "function": "exec",
+   "line": 91,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ModifierPostCheck",
+   "function": "exec",
+   "line": 104,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "UnbracedRequire",
+   "function": "exec",
+   "line": 113,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ElseIfRevert",
+   "function": "exec",
+   "line": 124,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperArityOverload",
+   "function": "exec",
+   "line": 142,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperArgsReassigned",
+   "function": "exec",
+   "line": 152,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ViewHelperArity",
+   "function": "exec",
+   "line": 170,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "NestedBlockGuard",
+   "function": "exec",
+   "line": 182,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "IfAfterCall",
+   "function": "exec",
+   "line": 191,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "GuardOnUnrelatedLocal",
+   "function": "exec",
+   "line": 202,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/GuardedReceivers.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaPayable",
+   "line": 30,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = payable(target).call{value: msg.value}(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaAddress",
+   "line": 36,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = address(target).call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaSpacedCast",
+   "line": 43,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": ".call{value: 1}(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaChain",
+   "line": 51,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": ".call(job.data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaNested",
+   "line": 57,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = groups[i][j].call(data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedReceivers",
+   "function": "viaSpacedValueBlock",
+   "line": 63,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call{value: msg.value}",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/HandRolledPull.sol": [
+  {
+   "call": ".call",
+   "contract": "HandRolledPull",
+   "function": "safeTransferFrom",
+   "line": 8,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = token.call(abi.encodeWithSelector(0x23b872dd, from, to, value));",
+   "spender_evidence": [
+    "HandRolledPull.deposit: pulls tokens with transferFrom(msg.sender, ...)",
+    "HandRolledPull.pullFor: pulls tokens from caller-supplied `from`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/HelperGuards.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "HelperRouter",
+   "function": "viaHelper",
+   "line": 39,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "HelperRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaSelectorHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaInline: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "HelperRouter",
+   "function": "viaModifier",
+   "line": 52,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "HelperRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaSelectorHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaInline: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "HelperRouter",
+   "function": "viaInline",
+   "line": 59,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "HelperRouter.viaHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaSelectorHelper: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaModifier: pulls tokens with transferFrom(msg.sender, ...)",
+    "HelperRouter.viaInline: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/IfRevertAllowlist.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RevertRouter",
+   "function": "swap",
+   "line": 21,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "RevertRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaReturn: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaAssert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RevertRouter",
+   "function": "viaReturn",
+   "line": 28,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "RevertRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaReturn: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaAssert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RevertRouter",
+   "function": "viaAssert",
+   "line": 35,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "RevertRouter.swap: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaReturn: pulls tokens with transferFrom(msg.sender, ...)",
+    "RevertRouter.viaAssert: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/IfThenBlock.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ThenRouter",
+   "function": "swap",
+   "line": 20,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ThenRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/InheritedExecutor.sol": [
+  {
+   "call": ".call",
+   "contract": "Router",
+   "function": "execute",
+   "line": 15,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Router.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/InternalHelper.sol": [
+  {
+   "call": ".call",
+   "contract": "InternalRouter",
+   "function": "_exec",
+   "line": 23,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(d);",
+   "spender_evidence": [
+    "InternalRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/LegacyGuarded.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LegacyGuarded",
+   "function": "viaRequire",
+   "line": 23,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "require(target.call(data));",
+   "spender_evidence": [
+    "LegacyGuarded.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LegacyGuarded",
+   "function": "viaCast",
+   "line": 28,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "require(address(target).call(data));",
+   "spender_evidence": [
+    "LegacyGuarded.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/LegacyValueCall.sol": [
+  {
+   "call": ".call",
+   "contract": "LegacyCall",
+   "function": "exec",
+   "line": 19,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call.value(msg.value)(data);",
+   "spender_evidence": [
+    "LegacyCall.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LegacyCall",
+   "function": "execGas",
+   "line": 24,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call.value(msg.value).gas(50000)(data);",
+   "spender_evidence": [
+    "LegacyCall.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LegacyCall",
+   "function": "execGasFirst",
+   "line": 29,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call.gas(50000).value(msg.value)(data);",
+   "spender_evidence": [
+    "LegacyCall.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LegacyCall",
+   "function": "execSpaced",
+   "line": 34,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call.value(msg.value)",
+   "spender_evidence": [
+    "LegacyCall.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/LibraryAndUsingFor.sol": [
+  {
+   "call": "Address.functionCall",
+   "contract": "AddressRouter",
+   "function": "run",
+   "line": 35,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "Address.functionCall(target, data);",
+   "spender_evidence": [
+    "AddressRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `Address.functionCall` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".functionCallWithValue",
+   "contract": "AddressRouter",
+   "function": "runValue",
+   "line": 39,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "target.functionCallWithValue(data, msg.value);",
+   "spender_evidence": [
+    "AddressRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.functionCallWithValue` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/LibraryFormAllowlist.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "Address.functionCall",
+   "contract": "SafeAddressRouter",
+   "function": "run",
+   "line": 31,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "Address.functionCall(target, data);",
+   "spender_evidence": [
+    "SafeAddressRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `Address.functionCall` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/LibraryPulls.sol": [
+  {
+   "call": ".call",
+   "contract": "LibStateToken",
+   "function": "exec",
+   "line": 76,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibStateToken.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LibCastToken",
+   "function": "exec",
+   "line": 90,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibCastToken.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LibParamFrom",
+   "function": "exec",
+   "line": 102,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibParamFrom.deposit: pulls tokens from caller-supplied `from`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LibLowerCase",
+   "function": "exec",
+   "line": 120,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibLowerCase.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LibBareHelper",
+   "function": "exec",
+   "line": 143,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibBareHelper.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "SenderAlias",
+   "function": "exec",
+   "line": 156,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SenderAlias.deposit: pulls tokens with transferFrom(msg.sender, ...) through the local `payer`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "SenderCast",
+   "function": "exec",
+   "line": 168,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SenderCast.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "SenderAliasChain",
+   "function": "exec",
+   "line": 182,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SenderAliasChain.deposit: pulls tokens with transferFrom(msg.sender, ...) through the local `second`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "NftUpperVar",
+   "function": "exec",
+   "line": 200,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "NftUpperVar.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "Permit2Signature",
+   "function": "swapWithPermit",
+   "line": 215,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Permit2Signature.swapWithPermit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "Permit2Witness",
+   "function": "swapWithPermit",
+   "line": 229,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Permit2Witness.swapWithPermit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "Permit2Allowance",
+   "function": "swapWithAllowance",
+   "line": 244,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Permit2Allowance.swapWithAllowance: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "FileConstantToken",
+   "function": "exec",
+   "line": 258,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "FileConstantToken.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LibImported",
+   "function": "exec",
+   "line": 276,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibImported.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperNameNftMember",
+   "function": "exec",
+   "line": 297,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "HelperNameNftMember.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/Literals.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GuardedWithStrings",
+   "function": "forward",
+   "line": 35,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "GuardedWithStrings.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/LocalPropagation.sol": [
+  {
+   "call": ".call",
+   "contract": "LocalRouter",
+   "function": "viaLocals",
+   "line": 21,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(d);",
+   "spender_evidence": [
+    "LocalRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "LocalRouter",
+   "function": "viaDecode",
+   "line": 27,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(d);",
+   "spender_evidence": [
+    "LocalRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/LoopGuard.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "LoopRouter",
+   "function": "run",
+   "line": 29,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = calls[i].target.call(calls[i].data);",
+   "spender_evidence": [
+    "LoopRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/MappingSuffix.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SuffixRouter",
+   "function": "eqTrue",
+   "line": 21,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SuffixRouter.eqTrue: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neFalse: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.gtZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neZero: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SuffixRouter",
+   "function": "neFalse",
+   "line": 28,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SuffixRouter.eqTrue: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neFalse: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.gtZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neZero: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SuffixRouter",
+   "function": "gtZero",
+   "line": 35,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SuffixRouter.eqTrue: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neFalse: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.gtZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neZero: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "SuffixRouter",
+   "function": "neZero",
+   "line": 42,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SuffixRouter.eqTrue: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neFalse: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.gtZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "SuffixRouter.neZero: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/MsgSenderHelper.sol": [
+  {
+   "call": ".call",
+   "contract": "CtxRouter",
+   "function": "exec",
+   "line": 23,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "CtxRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N01_approve_in_require.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N01c_control.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N01d_control_token_param.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 9,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N02_pull_to_target_in_require.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 10,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N02c_control.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 10,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N03_permit2_allowance_denylist.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 13,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N03c_control.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N04_erc1155_denylist.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "deposit",
+   "line": 11,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N04c_control.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "deposit",
+   "line": 9,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N05_typo_signature_denylist.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 10,
+   "partial_constraints": [
+    "sel:approve"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N06_mutable_selector_named.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 14,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N06c_control.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 14,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N07_unbraced_outer_if.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N07c_control_braced.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N08_unbraced_for_if.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N09_alias_guard_orig_reassigned.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 12,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data[32:]); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N09c_control_no_alias.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data[32:]); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N10_loop_carried_reassign.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "multi",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(datas[i][32:]); require(ok);",
+   "spender_evidence": [
+    "R.multi: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N10c_control_reassign_before.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "multi",
+   "line": 12,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(datas[i][32:]); require(ok);",
+   "spender_evidence": [
+    "R.multi: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N11_asm_reassign_after_guard.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data[32:]); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N12_struct_member_from.sol": [
+  {
+   "call": ".call",
+   "contract": "LOP",
+   "function": "fill",
+   "line": 9,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(interaction); require(ok);",
+   "spender_evidence": [
+    "LOP.fill: pulls tokens from a caller-supplied expression"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N12c_control_flat_param.sol": [
+  {
+   "call": ".call",
+   "contract": "LOP",
+   "function": "fill",
+   "line": 8,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(interaction); require(ok);",
+   "spender_evidence": [
+    "LOP.fill: pulls tokens from caller-supplied `maker`"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N13_decoded_from.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens from a caller-supplied expression"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N14_modifier_hook_call.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "withHook",
+   "line": 6,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "modifier withHook(address hook, bytes memory hd) { _; (bool ok,) = hook.call(hd); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N14c_control_in_body.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 8,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = hook.call(hd); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N15_free_function_call.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "execCall",
+   "line": 5,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "function execCall(address t, bytes memory d) { (bool ok,) = t.call(d); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N15c_control_member.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "execCall",
+   "line": 6,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "function execCall(address t, bytes memory d) internal { (bool ok,) = t.call(d); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N16_delegatecall.sol": [
+  {
+   "call": ".delegatecall",
+   "contract": "R",
+   "function": "swap",
+   "line": 8,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.delegatecall(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.delegatecall` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N17_overload_noop_resolved.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 12,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N17c_control_only_noop.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N18_tokenOut_via_TransferHelper.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 10,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N18c_control_tokenOut_cast.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 9,
+   "partial_constraints": [
+    "tok:tokenIn"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N21_helper_overload_and_arity.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N22_return_in_then_guard_but_or_bypass.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 10,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N23_allowlist_self_service.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N24_eq_state_settable_by_anyone.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/N25_state_token_balanceOf_registry_like.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "zap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.zap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/NftOwnerOf.sol": [
+  {
+   "call": ".call",
+   "contract": "PositionPuller",
+   "function": "execute",
+   "line": 33,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PositionPuller.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/NftPartialDenylist.sol": [
+  {
+   "call": ".call",
+   "contract": "NftRouter",
+   "function": "execute",
+   "line": 32,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "NftRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/NftPositionManager.sol": [
+  {
+   "call": ".call",
+   "contract": "PositionZap",
+   "function": "execute",
+   "line": 30,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PositionZap.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/OrDoesNotClear.sol": [
+  {
+   "call": ".call",
+   "contract": "OrRouter",
+   "function": "swap",
+   "line": 20,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "OrRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/OverrideRules.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ExecChild",
+   "function": "execute",
+   "line": 30,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ExecChild.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "GateChild",
+   "function": "exec",
+   "line": 54,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "GateBase.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/P_allowlist_caller_data_token_listed.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ListedTokenRouter",
+   "function": "bridge",
+   "line": 27,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ListedTokenRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "ListedPullRouter",
+   "function": "settle",
+   "line": 42,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(abi.encodeWithSelector(IERC20.transferFrom.selector, from, to, amount));",
+   "spender_evidence": [
+    "ListedPullRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "PinnedOrListedRouter",
+   "function": "forward",
+   "line": 60,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PinnedOrListedRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "ListedAsmRouter",
+   "function": "bridge",
+   "line": 75,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "assembly { ok := call(gas(), target, 0, add(data, 32), mload(data), 0, 0) }",
+   "spender_evidence": [
+    "ListedAsmRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "ListedCopyRouter",
+   "function": "bridge",
+   "line": 94,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "ok := call(gas(), target, 0, p, data.length, 0, 0)",
+   "spender_evidence": [
+    "ListedCopyRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": "assembly call",
+   "contract": "ListedAsmPullRouter",
+   "function": "settle",
+   "line": 112,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "assembly { ok := call(gas(), target, 0, add(payload, 32), mload(payload), 0, 0) }",
+   "spender_evidence": [
+    "ListedAsmPullRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `assembly call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/PartialDenylist.sol": [
+  {
+   "call": ".call",
+   "contract": "PartialRouter",
+   "function": "swap",
+   "line": 18,
+   "partial_constraints": [
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PartialRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/ReceiverShapes.sol": [
+  {
+   "call": ".call",
+   "contract": "ShapeRouter",
+   "function": "viaPayable",
+   "line": 19,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = payable(target).call{value: msg.value}(data);",
+   "spender_evidence": [
+    "ShapeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ShapeRouter",
+   "function": "viaAddress",
+   "line": 24,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = address(target).call(data);",
+   "spender_evidence": [
+    "ShapeRouter.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/Registry.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RegistryRouter",
+   "function": "viaRegistry",
+   "line": 26,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "RegistryRouter.viaRegistry: pulls tokens with transferFrom(msg.sender, ...)",
+    "RegistryRouter.viaSet: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  },
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "RegistryRouter",
+   "function": "viaSet",
+   "line": 33,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "RegistryRouter.viaRegistry: pulls tokens with transferFrom(msg.sender, ...)",
+    "RegistryRouter.viaSet: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/Router.sol": [
+  {
+   "call": ".call",
+   "contract": "Router",
+   "function": "swap",
+   "line": 17,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "Router.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/S01_allowlist.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 13,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S02_onlyOwner_executor.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "exec",
+   "line": 9,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "function exec(address target, bytes calldata data) external onlyOwner { (bool ok,) = target.call(data); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/S04_guard_in_entry_call_in_helper.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "_exec",
+   "line": 8,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "function _exec(address t, bytes calldata d) internal { (bool ok,) = t.call(d); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S08_loop_continue_guard.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "multi",
+   "line": 13,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = t.call(ds[i]); require(ok);",
+   "spender_evidence": [
+    "R.multi: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S09_asm_revert_guard.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S10_permit2_allowlist.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 14,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S12_payer_alias_allowlist_helper.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 14,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...) through the local `payer`"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S13_registry.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 13,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S14_require_false_in_then.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = target.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/S15_safetransferlib_fixed_aggregator_target.sol": [
+  {
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 11,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok,) = AGG.call(data); require(ok);",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/S16_ifallowed_then_call_else_revert.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "R",
+   "function": "swap",
+   "line": 10,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "if (!allowed[target]) { revert(\"no\"); } else { (bool ok,) = target.call(data); require(ok); }",
+   "spender_evidence": [
+    "R.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/SafeErc20Pull.sol": [
+  {
+   "call": ".call",
+   "contract": "LibPullRouter",
+   "function": "exec",
+   "line": 31,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "LibPullRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/SelectorNearMiss.sol": [
+  {
+   "call": ".call",
+   "contract": "TfAhead",
+   "function": "forward",
+   "line": 24,
+   "partial_constraints": [
+    "sel:approve"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TfAhead.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TfBehind",
+   "function": "forward",
+   "line": 34,
+   "partial_constraints": [
+    "sel:approve"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TfBehind.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApAhead",
+   "function": "forward",
+   "line": 45,
+   "partial_constraints": [
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApAhead.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ApBehind",
+   "function": "forward",
+   "line": 55,
+   "partial_constraints": [
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "ApBehind.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "StfAhead",
+   "function": "forward",
+   "line": 76,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "StfAhead.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "StfBehind",
+   "function": "forward",
+   "line": 96,
+   "partial_constraints": [
+    "sel:approve",
+    "sel:transferFrom"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "StfBehind.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MutableDenylist",
+   "function": "forward",
+   "line": 110,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "MutableDenylist.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MutableAllowlist",
+   "function": "forward",
+   "line": 122,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "MutableAllowlist.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "TransferFromAllowlist",
+   "function": "forward",
+   "line": 133,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "TransferFromAllowlist.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "UnrelatedSelector",
+   "function": "forward",
+   "line": 143,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "UnrelatedSelector.forward: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/StringsAndDocs.sol": [
+  {
+   "call": ".call",
+   "contract": "BlockDoc",
+   "function": "forward",
+   "line": 18,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "documented allowance spender (comment at line 14)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "StringBrackets",
+   "function": "forward",
+   "line": 33,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "StringBrackets.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "EscapedQuotes",
+   "function": "forward",
+   "line": 45,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "EscapedQuotes.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "SingleQuoted",
+   "function": "forward",
+   "line": 57,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "SingleQuoted.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/StructAndArrayParams.sol": [
+  {
+   "call": ".call",
+   "contract": "ParamShapes",
+   "function": "viaStruct",
+   "line": 30,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(s.data);",
+   "spender_evidence": [
+    "ParamShapes.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ParamShapes",
+   "function": "viaArray",
+   "line": 36,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = exchange.call(datas[i]);",
+   "spender_evidence": [
+    "ParamShapes.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/StructMulticall.sol": [
+  {
+   "call": ".call",
+   "contract": "Multi",
+   "function": "run",
+   "line": 25,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = calls[i].target.call(calls[i].data);",
+   "spender_evidence": [
+    "Multi.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/TaintForms.sol": [
+  {
+   "call": ".call",
+   "contract": "TupleDecode",
+   "function": "exec",
+   "line": 23,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), a));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MemberAssign",
+   "function": "exec",
+   "line": 38,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = job.target.call(job.data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ElseMemberAssign",
+   "function": "exec",
+   "line": 54,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = job.target.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "ReversedChain",
+   "function": "exec",
+   "line": 70,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t3.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperBeforeCaller",
+   "function": "_drain",
+   "line": 77,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "HelperChainBeforeCaller",
+   "function": "_second",
+   "line": 88,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "IfMemberAssign",
+   "function": "exec",
+   "line": 111,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = job.target.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "IndexThenIdent",
+   "function": "exec",
+   "line": 122,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "NestedGroups",
+   "function": "exec",
+   "line": 130,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = groups[i][j].call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, address(this), amt));",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "MsgDataHelper",
+   "function": "_exec",
+   "line": 148,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(msg.data);",
+   "spender_evidence": [
+    "Holder.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/TargetAllowlist.sol": [
+  {
+   "basis_detail": "allowlist_with_caller_data",
+   "call": ".call",
+   "contract": "AllowRouter",
+   "function": "swap",
+   "line": 20,
+   "partial_constraints": [
+    "allow"
+   ],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "AllowRouter.swap: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens, and although the target of the call site `.call` must be on a list the owner keeps, the call data is the caller's, so if any listed contract is a token users approved (or anything that moves their tokens), any caller can spend those approvals; read the list's entries."
+  }
+ ],
+ "positive/TargetDrainSelector.sol": [
+  {
+   "call": ".call",
+   "contract": "DrainRouter",
+   "function": "pullFor",
+   "line": 19,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = token.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, msg.sender, amt));",
+   "spender_evidence": [
+    "DrainRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/TargetOnlyFlows.sol": [
+  {
+   "call": ".call",
+   "contract": "FlowRouter",
+   "function": "viaLocal",
+   "line": 20,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, msg.sender, amt));",
+   "spender_evidence": [
+    "FlowRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "FlowRouter",
+   "function": "_drain",
+   "line": 29,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = t.call(abi.encodeWithSelector(IERC20.transferFrom.selector, victim, msg.sender, amt));",
+   "spender_evidence": [
+    "FlowRouter.deposit: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where target derives from a parameter and calldata selects transferFrom/approve, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/TokenPinned.sol": [
+  {
+   "call": ".call",
+   "contract": "PinnedToWeth",
+   "function": "exec",
+   "line": 38,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PinnedToWeth.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "PinnedToVault",
+   "function": "exec",
+   "line": 60,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PinnedToVault.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "PinnedToMiniToken",
+   "function": "exec",
+   "line": 85,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "PinnedToMiniToken.pull: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ],
+ "positive/WrongComparisons.sol": [
+  {
+   "call": ".call",
+   "contract": "CmpRouter",
+   "function": "eqToken",
+   "line": 24,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "CmpRouter.eqToken: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.thisZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.neState: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.requireSelector: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "CmpRouter",
+   "function": "thisZero",
+   "line": 31,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "CmpRouter.eqToken: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.thisZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.neState: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.requireSelector: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "CmpRouter",
+   "function": "neState",
+   "line": 38,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "CmpRouter.eqToken: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.thisZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.neState: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.requireSelector: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  },
+  {
+   "call": ".call",
+   "contract": "CmpRouter",
+   "function": "requireSelector",
+   "line": 46,
+   "partial_constraints": [],
+   "rule_id": "AHC-001",
+   "severity": "HIGH",
+   "snippet": "(bool ok, ) = target.call(data);",
+   "spender_evidence": [
+    "CmpRouter.eqToken: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.thisZero: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.neState: pulls tokens with transferFrom(msg.sender, ...)",
+    "CmpRouter.requireSelector: pulls tokens with transferFrom(msg.sender, ...)"
+   ],
+   "why": "This contract can spend user-approved tokens and makes a call site `.call` where calldata head derives from a parameter and target derives from a parameter, so caller-controlled call data or targets can spend those approvals."
+  }
+ ]
+}

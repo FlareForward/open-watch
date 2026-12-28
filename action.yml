@@ -1,0 +1,205 @@
+name: Open Watch
+description: Read-only smart contract checks. Never touches a key, never signs, never sends a transaction.
+
+inputs:
+  path:
+    description: Folder of Solidity source to scan, relative to the repository.
+    default: .
+  addresses:
+    description: Optional newline-separated chain and address pairs.
+    default: ""
+  rpc:
+    description: Optional RPC URL to use for every address.
+    default: ""
+  enforce:
+    description: Fail on review source verdicts or RED or GRAY key answers when true.
+    default: "false"
+  fail-on-error:
+    description: Also fail enforcement on error source verdicts when true.
+    default: "false"
+  install-slither:
+    description: Install Slither and a Solidity compiler when true.
+    default: "true"
+  python-version:
+    description: Python version used by the checks.
+    default: "3.12"
+
+outputs:
+  source-verdicts:
+    description: Counts of clean, review, and error source verdicts.
+    value: ${{ steps.summary.outputs.source_verdicts }}
+  key-answers:
+    description: Comma-separated chain, address, and color answers.
+    value: ${{ steps.summary.outputs.key_answers }}
+  results-path:
+    description: Relative path to the source result document.
+    value: ${{ steps.summary.outputs.results_path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install optional source tools
+      id: install
+      continue-on-error: true
+      shell: bash
+      env:
+        INSTALL_SLITHER: ${{ inputs.install-slither }}
+      run: |
+        set -euo pipefail
+        unavailable_directory="$RUNNER_TEMP/openwatch-unavailable"
+        mkdir -p "$unavailable_directory/solc"
+        printf '%s\n' "OPENWATCH_SLITHER_PYTHON=$unavailable_directory/python" >> "$GITHUB_ENV"
+        printf '%s\n' "OPENWATCH_SOLC=$unavailable_directory/solc" >> "$GITHUB_ENV"
+        printf '%s\n' "slither_available=false" >> "$GITHUB_OUTPUT"
+
+        if [[ "$INSTALL_SLITHER" != "true" ]]; then
+          exit 0
+        fi
+
+        tools_directory="$RUNNER_TEMP/openwatch-tools"
+        python3 -m venv "$tools_directory"
+        PIP_DISABLE_PIP_VERSION_CHECK=1 "$tools_directory/bin/python" -m pip install slither-analyzer==0.11.6 solc-select==1.2.0
+        VIRTUAL_ENV="$tools_directory" "$tools_directory/bin/solc-select" install 0.8.34
+        VIRTUAL_ENV="$tools_directory" "$tools_directory/bin/solc-select" use 0.8.34
+        "$tools_directory/bin/python" -c "import slither"
+        test -x "$tools_directory/.solc-select/artifacts/solc-0.8.34/solc-0.8.34"
+
+        printf '%s\n' "OPENWATCH_SLITHER_PYTHON=$tools_directory/bin/python" >> "$GITHUB_ENV"
+        printf '%s\n' "OPENWATCH_SOLC=$tools_directory/.solc-select/artifacts" >> "$GITHUB_ENV"
+        printf '%s\n' "slither_available=true" >> "$GITHUB_OUTPUT"
+
+    - name: Run source checks
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        SOURCE_PATH: ${{ inputs.path }}
+      run: |
+        set -u
+        checked_path="$(python3 -B - "$SOURCE_PATH" <<'PY'
+        import os
+        import sys
+        from pathlib import Path
+
+        workspace = Path.cwd().resolve()
+        supplied = Path(sys.argv[1])
+        target = (workspace / supplied).resolve()
+        if supplied.is_absolute() or not target.is_relative_to(workspace):
+            print("The source path must stay inside the repository.", file=sys.stderr)
+            invalid_target = Path("openwatch-invalid-target")
+            invalid_target.mkdir(exist_ok=True)
+            print(invalid_target)
+        else:
+            print(sys.argv[1])
+        PY
+        )"
+        if ! python3 -B "$GITHUB_ACTION_PATH/checks/run_all.py" --summary --out openwatch-checks "$checked_path" > openwatch-source-checks.json; then
+          echo "The source checks could not all start. The result document contains the available details." >&2
+        fi
+
+    - name: Run key checks
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        ADDRESSES: ${{ inputs.addresses }}
+        RPC_URL: ${{ inputs.rpc }}
+      run: |
+        set -euo pipefail
+        write_gray_receipt() {
+          PYTHONPATH="$GITHUB_ACTION_PATH" python3 -B - "$1" "$2" "$3" "$4" <<'PY'
+        import sys
+        from pathlib import Path
+
+        from openwatch.chains import CHAINS
+        from openwatch.check_keys import _gray_receipt
+
+        address, chain, override_rpc, receipt_path = sys.argv[1:]
+        config = CHAINS.get(chain)
+        chain_id = int(config["chain_id"]) if config else 0
+        safe_rpc = config["rpc"] if config else "https://invalid.invalid"
+        rpc_url = override_rpc or safe_rpc
+        try:
+            receipt = _gray_receipt(address, chain, chain_id, rpc_url, "check")
+            receipt.validate()
+        except ValueError:
+            receipt = _gray_receipt(address, chain, chain_id, safe_rpc, "check")
+        Path(receipt_path).write_text(receipt.to_json() + "\n", encoding="utf-8")
+        PY
+        }
+
+        line_number=0
+        while IFS= read -r line || [[ -n "$line" ]]; do
+          ((line_number += 1))
+          line="${line%$'\r'}"
+          [[ -z "$line" ]] && continue
+          chain="${line%%:*}"
+          address="${line#*:}"
+          address="${address,,}"
+          supported=true
+          case "$chain" in
+            ethereum|flare|songbird|coston|coston2|base|arbitrum) ;;
+            *) supported=false ;;
+          esac
+          if [[ ! "$chain" =~ ^[a-z0-9-]{1,32}$ || ! "$address" =~ ^0x[0-9a-f]{40}$ || "$supported" != "true" ]]; then
+            echo "Address entry $line_number must use a listed chain and a 40-digit hexadecimal address." >&2
+            chain="invalid-$line_number"
+            address="0x"
+            for _ in {1..40}; do
+              address+="0"
+            done
+            receipt="openwatch-receipt-$chain-$address.json"
+            write_gray_receipt "$address" "$chain" "" "$receipt"
+            continue
+          fi
+          receipt="openwatch-receipt-$chain-$address.json"
+          command=(python3 -B "$GITHUB_ACTION_PATH/openwatch/check_keys.py" "$address" --chain "$chain" --receipt "$receipt" --kind check)
+          if [[ -n "$RPC_URL" ]]; then
+            command+=(--rpc "$RPC_URL")
+          fi
+
+          set +e
+          "${command[@]}"
+          set -e
+
+          if [[ ! -s "$receipt" ]]; then
+            write_gray_receipt "$address" "$chain" "$RPC_URL" "$receipt"
+          fi
+        done <<< "$ADDRESSES"
+
+    - name: Write the job summary
+      id: summary
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        SLITHER_AVAILABLE: ${{ steps.install.outputs.slither_available }}
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        set -euo pipefail
+        shopt -s nullglob
+        receipts=(openwatch-receipt-*.json)
+        command=(python3 -B "$GITHUB_ACTION_PATH/tools/action_summary.py" --summary "$GITHUB_STEP_SUMMARY" --output "$GITHUB_OUTPUT" --slither-available "${SLITHER_AVAILABLE:-false}")
+        if [[ "$FAIL_ON_ERROR" == "true" ]]; then
+          command+=(--fail-on-error)
+        fi
+        command+=(openwatch-source-checks.json "${receipts[@]}")
+        "${command[@]}"
+
+    - name: Upload the result files
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: openwatch-results
+        path: |
+          openwatch-source-checks.json
+          openwatch-checks/*.json
+          openwatch-receipt-*.json
+        if-no-files-found: warn
+        retention-days: 30
+
+    - name: Enforce the result
+      if: ${{ inputs.enforce == 'true' && steps.summary.outputs.enforce_failed == 'true' }}
+      shell: bash
+      run: exit 1

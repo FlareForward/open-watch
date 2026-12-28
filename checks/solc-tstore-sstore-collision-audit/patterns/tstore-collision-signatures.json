@@ -1,0 +1,73 @@
+[
+  {
+    "id": "solc-pragma-affected-0828-0833",
+    "condition": 1,
+    "regex_or_heuristic": "pragma solidity expressions or compiler settings that allow or pin 0.8.28 through 0.8.33",
+    "severity": "HIGH",
+    "why": "The TSTORE/SSTORE cache-key collision is reported for solc 0.8.28 through 0.8.33 inclusive."
+  },
+  {
+    "id": "solc-version-config-affected-0828-0833",
+    "condition": 1,
+    "regex_or_heuristic": "solc_version, version, or compiler.version fields equal to 0.8.28-0.8.33",
+    "severity": "HIGH",
+    "why": "Build config can override source pragmas; the deployed compiler version must be checked."
+  },
+  {
+    "id": "via-ir-solidity-json-marker",
+    "condition": 2,
+    "regex_or_heuristic": "viaIR\\s*[:=]\\s*true",
+    "severity": "HIGH",
+    "why": "The advisory class requires Solidity's via-IR pipeline."
+  },
+  {
+    "id": "via-ir-foundry-marker",
+    "condition": 2,
+    "regex_or_heuristic": "via_ir\\s*=\\s*true",
+    "severity": "HIGH",
+    "why": "Foundry enables via-IR with via_ir = true."
+  },
+  {
+    "id": "via-ir-cli-marker",
+    "condition": 2,
+    "regex_or_heuristic": "--via-ir",
+    "severity": "HIGH",
+    "why": "Command-line builds can enable the affected pipeline even when config files do not."
+  },
+  {
+    "id": "transient-keyword-usage",
+    "condition": 3,
+    "regex_or_heuristic": "\\btransient\\b",
+    "severity": "MEDIUM",
+    "why": "Solidity transient state variables use EIP-1153 storage and are required for this class."
+  },
+  {
+    "id": "assembly-tstore-tload-usage",
+    "condition": 3,
+    "regex_or_heuristic": "\\b(tstore|tload)\\s*\\(",
+    "severity": "MEDIUM",
+    "why": "Inline EIP-1153 operations can participate in the transient-storage side of the collision."
+  },
+  {
+    "id": "same-type-transient-and-persistent-declaration",
+    "condition": 4,
+    "regex_or_heuristic": "A transient state variable and a non-transient state variable share the same Solidity type.",
+    "severity": "HIGH",
+    "why": "The cache-key collision requires same-typed transient and persistent values."
+  },
+  {
+    "id": "delete-or-zero-transient-clear",
+    "condition": 4,
+    "regex_or_heuristic": "delete <transient-var> or <transient-var> = 0/false/address(0)/bytes32(0)",
+    "severity": "HIGH",
+    "why": "The dangerous codegen site is the clear operation on transient storage."
+  },
+  {
+    "id": "delete-or-zero-persistent-clear",
+    "condition": 4,
+    "regex_or_heuristic": "delete <persistent-var> or <persistent-var> = 0/false/address(0)/bytes32(0)",
+    "severity": "HIGH",
+    "why": "The collision is exposed when a same-typed persistent clear co-occurs with a transient clear."
+  }
+]
+

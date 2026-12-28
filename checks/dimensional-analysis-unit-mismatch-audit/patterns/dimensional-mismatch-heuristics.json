@@ -1,0 +1,83 @@
+{
+  "schema": "dimensional-analysis-unit-mismatch-heuristics.v1",
+  "detector": "dimensional-analysis-unit-mismatch-audit",
+  "patterns": [
+    {
+      "id": "DAUM-001-price-amount-missing-scale",
+      "phase": 4,
+      "regex_or_heuristic": "heuristic: arithmetic statement contains price/rate/oracle-like term multiplied by amount/asset/quantity-like term without scale divisor or mulDiv denominator",
+      "severity": "medium",
+      "why": "price * amount normally produces quote tokens with an extra fixed-point scale; missing division by wad/ray/oracle decimals is a classic unit mismatch."
+    },
+    {
+      "id": "DAUM-002-direct-share-asset-assignment",
+      "phase": 4,
+      "regex_or_heuristic": "\\b(?:shares?|shareAmount|mintedShares|assets?|assetAmount|underlying)\\b\\s*=\\s*\\b(?:shares?|shareAmount|mintedShares|assets?|assetAmount|underlying)\\b",
+      "severity": "medium",
+      "why": "shares and assets are different dimensions; direct assignment often skips convertToShares/convertToAssets or equivalent exchange-rate math."
+    },
+    {
+      "id": "DAUM-003-wad-ray-mixing",
+      "phase": 1,
+      "regex_or_heuristic": "heuristic: same statement or function contains WAD/1e18 and RAY/1e27 scale factors",
+      "severity": "medium",
+      "why": "wad and ray are different fixed-point scales; mixing them without normalization shifts values by 1e9."
+    },
+    {
+      "id": "DAUM-004-balance-balance-multiply",
+      "phase": 3,
+      "regex_or_heuristic": "heuristic: two balance/reserve/amount-like values are multiplied in one statement",
+      "severity": "info",
+      "why": "multiplying two token balances yields tokens^2 unless a formula deliberately reduces it; this deserves propagation."
+    },
+    {
+      "id": "DAUM-005-muldiv-suspicious-denominator",
+      "phase": 3,
+      "regex_or_heuristic": "mulDiv\\s*\\([^,]*(?:amount|asset|balance|qty|quantity)[^,]*,[^,]*(?:price|rate|index|oracle)[^,]*,\\s*(?:totalSupply|supply|shares|assets|amount)\\s*\\)",
+      "severity": "info",
+      "why": "mulDiv can be correct, but denominator names that are not scale factors may indicate a dimensionally wrong reduction."
+    },
+    {
+      "id": "DAUM-006-decimals-scale-inconsistency",
+      "phase": 2,
+      "regex_or_heuristic": "heuristic: file combines decimals(), 1e18, 1e27, WAD, RAY, or 10 ** decimals without a clearly local normalization boundary",
+      "severity": "info",
+      "why": "mixed token decimals and fixed-point scales are the main source of hidden dimensional drift."
+    },
+    {
+      "id": "DAUM-007-scaled-unscaled-subtraction",
+      "phase": 4,
+      "regex_or_heuristic": "heuristic: subtraction combines scaled/ray/wad/index/price-like term and raw amount/balance-like term",
+      "severity": "medium",
+      "why": "subtracting scaled and unscaled values is invalid unless one side has already been normalized."
+    },
+    {
+      "id": "DAUM-008-bps-wad-rate-mixing",
+      "phase": 1,
+      "regex_or_heuristic": "heuristic: bps or basis-point denominator appears in the same expression as WAD/RAY/1e18/1e27",
+      "severity": "info",
+      "why": "basis points, wad percentages, and ray rates have different denominators and should be converted at a named boundary."
+    },
+    {
+      "id": "DAUM-009-return-unit-confusion",
+      "phase": 4,
+      "regex_or_heuristic": "heuristic: function name or return variable says assets but returns shares, or says shares but returns assets",
+      "severity": "medium",
+      "why": "return boundaries are where unit confusion escapes into callers and cross-contract integrations."
+    },
+    {
+      "id": "DAUM-010-cross-contract-unit-boundary",
+      "phase": 4,
+      "regex_or_heuristic": "heuristic: external oracle/vault/token call result is immediately assigned or used in arithmetic without a named conversion or scale comment",
+      "severity": "info",
+      "why": "external calls import units from another contract; dimensions should be annotated before arithmetic."
+    },
+    {
+      "id": "DAUM-011-runtime-mutable-external-decimals",
+      "phase": 2,
+      "regex_or_heuristic": "heuristic: an external token decimals() call result flows into a 10 ** decimals scale factor that is then used in multiplication or division value math; also flags own-token settable decimals state used as a scale",
+      "severity": "medium",
+      "why": "runtime token decimals may be owner-mutable or upgradeable; reading decimals() at interaction time and trusting it as immutable can silently desync pricing, amount, or normalization arithmetic."
+    }
+  ]
+}

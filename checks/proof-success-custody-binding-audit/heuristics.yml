@@ -1,0 +1,87 @@
+version: 1
+name: proof-success-custody-binding-audit
+
+value_releasing_sinks:
+  native:
+    - "call{value"
+    - ".send("
+    - ".transfer("
+  token:
+    - ".safeTransfer("
+    - ".safeTransferFrom("
+    - ".transfer("
+  bridge_accounting:
+    - "withdraw("
+    - "_withdraw("
+    - "claim("
+    - "release("
+  collateral_mint:
+    - "_mint("
+
+proof_success_gates:
+  - "verify"
+  - "verifier"
+  - "proof"
+  - "merkle"
+  - "root"
+  - "publicInputs"
+  - "processDepositsAndWithdrawals"
+
+tainted_recipient_sources:
+  - "calldata"
+  - "proofData"
+  - "proof"
+  - "publicInput"
+  - "publicOutput"
+  - "claimData"
+  - "abi.decode"
+  - "bytes"
+  - "mload"
+  - "calldataload"
+  - "msg.sender"
+
+stored_binding_patterns:
+  - "deposits["
+  - "claims["
+  - "withdrawals["
+  - "pendingWithdrawals["
+  - "deposit.owner"
+  - "claim.owner"
+  - "claim.recipient"
+  - ".owner"
+  - ".recipient"
+  - "recipientOf["
+  - "ownerOf["
+
+gate_chain_check:
+  vulnerable_when:
+    - "value sink is reachable after verifier/proof/Merkle success"
+    - "recipient is sourced from calldata/proof bytes/public inputs/assembly mload"
+    - "no stored mapping/struct owner or recipient binding is used before the sink"
+  advisory_when:
+    - "stored deposits[]/claims[]/withdrawals[] read appears on recipient path"
+    - "explicit owner/provider/signature authorization also gates the value release"
+  gate_blocking_when:
+    - "funds/collateral can be released or minted"
+    - "proof success is the only gate"
+    - "recipient is attacker-controlled or proof-controlled"
+
+escape_hatch_focus:
+  function_name_keywords:
+    - "escape"
+    - "hatch"
+    - "emergency"
+    - "legacy"
+    - "force"
+    - "rescue"
+  missing_auth_keywords:
+    - "onlyOwner"
+    - "onlyProvider"
+    - "onlyRole"
+    - "require(msg.sender"
+    - "ecrecover"
+    - "SignatureChecker"
+  immutable_risk_keywords:
+    - "immutable"
+    - "legacy"
+    - "RollupProcessor"

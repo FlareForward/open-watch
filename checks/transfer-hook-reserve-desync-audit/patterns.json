@@ -1,0 +1,82 @@
+{
+  "schema": "transfer-hook-reserve-desync-heuristics.v1",
+  "heuristics": [
+    {
+      "id": "THRD-H001-hook-supply-mutation",
+      "invariant": 1,
+      "regex_or_heuristic": "function (_update|_transfer|_beforeTokenTransfer|_afterTokenTransfer) body contains _mint|mint|mintReward|_burn|burn",
+      "severity": "high",
+      "why": "Supply mutation inside a transfer hook runs on every transfer path, including anomalous zero or tiny transfers."
+    },
+    {
+      "id": "THRD-H002-hook-pair-reference",
+      "invariant": 4,
+      "regex_or_heuristic": "hook body references pair|pancakePair|uniswapV2Pair|lpToken|ammPair",
+      "severity": "medium",
+      "why": "A hook that touches AMM pair state may alter real token balances outside normal pair accounting."
+    },
+    {
+      "id": "THRD-H003-mint-to-pair-no-sync",
+      "invariant": 4,
+      "regex_or_heuristic": "mint or mintReward target is pair-like identifier and no .sync() appears after it in the same hook/helper",
+      "severity": "high",
+      "why": "Minting directly to a pair without sync leaves cached reserves stale."
+    },
+    {
+      "id": "THRD-H004-burn-pair-or-dead-no-sync",
+      "invariant": 4,
+      "regex_or_heuristic": "burn target is pair-like or DEAD/0xdead address and no .sync() appears after it",
+      "severity": "high",
+      "why": "Burning pair-held or dead-address-routed balances can move actual balances away from reserves."
+    },
+    {
+      "id": "THRD-H005-owner-settable-decimals",
+      "invariant": 3,
+      "regex_or_heuristic": "onlyOwner setter writes decimals|decimalsValue|multiplier|mult|scale|rate",
+      "severity": "high",
+      "why": "Owner-controlled runtime transfer multipliers can amplify tiny transfers into large pair balance mutations."
+    },
+    {
+      "id": "THRD-H006-runtime-multiplier-in-hook",
+      "invariant": 3,
+      "regex_or_heuristic": "hook body uses decimalsValue|multiplier|mult|scale|rate in arithmetic",
+      "severity": "medium",
+      "why": "Runtime multiplier use in hook math must be immutable or tightly bounded."
+    },
+    {
+      "id": "THRD-H007-transferfrom-zero-guard-missing",
+      "invariant": 2,
+      "regex_or_heuristic": "transferFrom/_spendAllowance path lacks require(amount != 0) or require(amount > 0) before allowance-sensitive logic",
+      "severity": "medium",
+      "why": "Zero-value transferFrom can still reach hooks even when allowance spending is skipped."
+    },
+    {
+      "id": "THRD-H008-high-composite-hook-pair-mutation-no-sync",
+      "invariant": 4,
+      "regex_or_heuristic": "hook both mutates supply and touches pair/dead address without sync",
+      "severity": "high",
+      "why": "This is the Little Boy Plus/LABUBU shape: transfer-path supply side effect creates AMM reserve cache desync."
+    },
+    {
+      "id": "THRD-H009-helper-called-from-hook-mutates-supply",
+      "invariant": 1,
+      "regex_or_heuristic": "hook calls internal helper whose body contains mint/burn side effect",
+      "severity": "high",
+      "why": "Incident code often hides the supply mutation in a helper such as _harvest."
+    },
+    {
+      "id": "THRD-H010-dead-address-burn-amplifier",
+      "invariant": 4,
+      "regex_or_heuristic": "hook uses DEAD|dead|0x000000000000000000000000000000000000dEaD with burn or balance subtraction",
+      "severity": "medium",
+      "why": "Dead-address burn routing is a common reserve-desync amplifier when paired with AMM balances."
+    },
+    {
+      "id": "THRD-H011-pair-burn-sync",
+      "invariant": 5,
+      "regex_or_heuristic": "external/public function or transfer hook, directly or via one helper, debits _burn(x), _balances[x] -=, or transfers to a pair-like address and calls .sync()",
+      "severity": "high",
+      "why": "Burning or subtracting an AMM pair's live token balance and then syncing locks the shrunken reserve, enabling the paired asset to be drained by a later swap even when the path is router- or role-gated."
+    }
+  ]
+}
