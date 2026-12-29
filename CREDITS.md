@@ -1,6 +1,22 @@
 # Credits
 
-Open Watch is built on these people's work, with credit, and combines it so it is kept current and checked the same way for everyone. Nothing under a copyleft license is copied into this repository, and the installer fetches those tools from their own pages onto the user's machine.
+This page credits people and projects behind Open Watch and identifies related tools maintained independently. The installer fetches optional copyleft tools from their original sources.
+
+## Contributors and technology partners
+
+[Open Watch contributors](https://github.com/FlareForward/open-watch/graphs/contributors) are the people behind changes to this repository. We name technology partners here only with their agreement.
+
+## Independent projects
+
+These projects are maintained separately. Open Watch links to them for further reading. It does not bundle their code, and a listing does not imply a partnership or endorsement.
+
+| Project | What you can check | Credit and license |
+| --- | --- | --- |
+| [fassets-verify](https://github.com/Hugegreencandle/fassets-verify) | Compare FXRP accounting on Flare with reserves on the XRP Ledger. | Kairo Vault Technologies, [ISC declared in package metadata](https://github.com/Hugegreencandle/fassets-verify/blob/a765273bd56e248062ee7ed7a41e9348ce0b4b37/package.json) |
+| [xrpl-account-checkup](https://github.com/Hugegreencandle/xrpl-account-checkup) | See who can act on an XRP Ledger account and which objects reserve XRP. | Kairo Vault Technologies G.K., [MIT](https://github.com/Hugegreencandle/xrpl-account-checkup/blob/f1b840bcbae27ed8dc4a3bb6e753364eca2c5f49/LICENSE) |
+| [hook-repro](https://github.com/Hugegreencandle/hook-repro) | Compare a Xahau Hook installed on the ledger with a build from reviewed source. | Dane Brown, [MIT](https://github.com/Hugegreencandle/hook-repro/blob/e84b9127c7064f497026f262b6b83c3a9f206057/LICENSE) |
+
+Visit [Hugegreencandle on GitHub](https://github.com/Hugegreencandle) for the original projects and updates.
 
 ## Tools, languages, and libraries
 

@@ -4,7 +4,7 @@ Open Watch never touches a key, never signs, never sends a transaction, and only
 
 ## What you get
 
-One download gives you every check. Each check credits the people whose work it builds on. The checks are combined, kept current, and applied the same way to everyone, including the people who publish this tool.
+One download gives you every check. Meet the [contributors and independent projects](CREDITS.md#contributors-and-technology-partners) and see the sources behind each check. The checks are combined, kept current, and applied the same way to everyone, including the people who publish this tool.
 
 ## What can still be spent after you withdraw?
 
@@ -53,7 +53,7 @@ When it finishes, it prints the `source .tools/env` line to run next. You can al
 
 ## Credits
 
-The [credits file](CREDITS.md) is a feature, not a footnote. It names the tools, standards, documentation, and public reports that make each check possible, with their links and license terms.
+The [credits page](CREDITS.md) names the people, tools, standards and public reports behind our checks. It also lists [independent projects](CREDITS.md#independent-projects) with links to their original repositories and license information.
 
 ## Check a deployed contract
 
