@@ -6,6 +6,18 @@ Open Watch never touches a key, never signs, never sends a transaction, and only
 
 One download gives you every check. Each check credits the people whose work it builds on. The checks are combined, kept current, and applied the same way to everyone, including the people who publish this tool.
 
+## What can still be spent after you withdraw?
+
+A token approval can outlast a deposit. The optional [Total Value Approved (TVA) monitor](docs/APPROVALS.md) checks the spending permissions you list and reports how much of each token they cover today. It also flags permissions that could apply to future deposits.
+
+From the unpacked folder, try a guided check on Flare with Python 3.10 or newer.
+
+```sh
+python3 -m openwatch.approvals --chain flare
+```
+
+You need three public addresses. Have your wallet, token contract and approved spender ready. The network provider sees these addresses. No wallet connection is required.
+
 ## Pick your door
 
 Is your code on GitHub?

@@ -25,7 +25,7 @@ else:
     import test_check_keys as fixtures
 
 
-TOKEN = "dummy-heartbeat-value"
+TOKEN = f"test-{os.urandom(12).hex()}"  # Synthetic value for redaction tests.
 LIST_REPLY = {"accepted": True, "block": 987654, "live": 2}
 RECEIPT_REPLY = {
     "badge": True, "reason": "The signature and the chain match.",
@@ -57,6 +57,45 @@ class Record(BaseHTTPRequestHandler):
         self.send_error(405)
 
 
+def _connect_local_endpoint(server, connect=socket.create_connection):
+    """Bind, activate, and verify a local loopback connection."""
+    server.server_bind()
+    server.server_activate()
+    with connect(("127.0.0.1", server.server_port), timeout=1):
+        server.socket.settimeout(1)
+        try:
+            peer, _ = server.socket.accept()
+        finally:
+            server.socket.settimeout(None)
+        with peer:
+            pass
+
+
+def _start_test_transport(test_case, server, connect_pair, *, connect=socket.create_connection):
+    """Use real local HTTP when reachable, otherwise the isolated socket pair."""
+    try:
+        _connect_local_endpoint(server, connect=connect)
+    except OSError:
+        # Some test runners prohibit listeners or loopback connections even
+        # when bind succeeds. Close any bound socket and exercise the same HTTP
+        # handler and client over a private pair of connected sockets.
+        server.server_close()
+        patch = mock.patch(
+            "http.client.HTTPConnection.connect",
+            autospec=True,
+            side_effect=connect_pair,
+        )
+        patch.start()
+        test_case.addCleanup(patch.stop)
+        return "http://127.0.0.1:4870", "socketpair"
+    url = f"http://127.0.0.1:{server.server_port}"
+    thread = threading.Thread(target=server.serve_forever, args=(0.01,))
+    thread.start()
+    test_case.addCleanup(thread.join)
+    test_case.addCleanup(server.shutdown)
+    return url, "tcp"
+
+
 class PostTests(unittest.TestCase):
     def setUp(self):
         self.sleep = mock.Mock()
@@ -80,23 +119,7 @@ class PostTests(unittest.TestCase):
         self.addCleanup(self.server.server_close)
         self.server.requests = []
         self.server.replies = []
-        try:
-            self.server.server_bind()
-        except PermissionError:
-            # Some test runners prohibit listeners. Exercise the same HTTP
-            # handler and client over a private pair of connected sockets.
-            patch = mock.patch("http.client.HTTPConnection.connect", autospec=True,
-                               side_effect=self.connect_pair)
-            patch.start()
-            self.addCleanup(patch.stop)
-            self.url = "http://127.0.0.1:4870"
-        else:
-            self.server.server_activate()
-            self.url = f"http://127.0.0.1:{self.server.server_port}"
-            thread = threading.Thread(target=self.server.serve_forever, args=(0.01,))
-            thread.start()
-            self.addCleanup(thread.join)
-            self.addCleanup(self.server.shutdown)
+        self.url, self.transport = _start_test_transport(self, self.server, self.connect_pair)
 
     def connect_pair(self, connection):
         address = connection.host, connection.port
@@ -580,3 +603,142 @@ class PostTests(unittest.TestCase):
         path = self.write("large.json", replace(self.bundle, signature=large))
         self.assertEqual(self.invoke("bundle", path, *self.args[2:])[0], 2)
         self.assertFalse(self.server.requests)
+
+
+class _FakeLocalServer:
+    def __init__(self, *, bind_error=None):
+        self.bind_error = bind_error
+        self.server_port = 0
+        self.bind_calls = 0
+        self.activate_calls = 0
+        self.close_calls = 0
+        self.started = threading.Event()
+        self._stop = threading.Event()
+        self.peer = mock.MagicMock()
+        self.socket = mock.MagicMock()
+        self.socket.accept.return_value = (self.peer, ("127.0.0.1", 55555))
+
+    def server_bind(self):
+        self.bind_calls += 1
+        if self.bind_error is not None:
+            raise self.bind_error
+        self.server_port = 54321
+
+    def server_activate(self):
+        self.activate_calls += 1
+
+    def server_close(self):
+        self.close_calls += 1
+
+    def serve_forever(self, poll_interval=0.5):
+        self.started.set()
+        self._stop.wait(timeout=5)
+
+    def shutdown(self):
+        self._stop.set()
+
+
+class PostTransportTests(unittest.TestCase):
+    def test_normal_operation_uses_real_local_http_server(self):
+        original_connect = http.client.HTTPConnection.connect
+        server = _FakeLocalServer()
+        probed = []
+
+        def fake_connect(address, timeout=None):
+            probed.append((address, timeout))
+            return contextlib.nullcontext()
+
+        url, transport = _start_test_transport(
+            self,
+            server,
+            mock.Mock(side_effect=AssertionError("socket pair should not be used")),
+            connect=fake_connect,
+        )
+        self.assertEqual((url, transport), ("http://127.0.0.1:54321", "tcp"))
+        self.assertEqual(probed, [(("127.0.0.1", 54321), 1)])
+        self.assertEqual((server.bind_calls, server.activate_calls, server.close_calls), (1, 1, 0))
+        self.assertTrue(server.started.wait(timeout=1))
+        self.assertIs(http.client.HTTPConnection.connect, original_connect)
+        server.peer.__exit__.assert_called_once()
+
+    def test_bind_permission_error_selects_socket_pair(self):
+        original_connect = http.client.HTTPConnection.connect
+        server = _FakeLocalServer(bind_error=PermissionError(1, "Operation not permitted"))
+        url, transport = _start_test_transport(
+            self,
+            server,
+            mock.Mock(),
+            connect=mock.Mock(side_effect=AssertionError("connect should not run after bind error")),
+        )
+        self.assertEqual((url, transport), ("http://127.0.0.1:4870", "socketpair"))
+        self.assertEqual((server.bind_calls, server.activate_calls, server.close_calls), (1, 0, 1))
+        self.assertFalse(server.started.is_set())
+        self.assertIsNot(http.client.HTTPConnection.connect, original_connect)
+
+    def test_connect_permission_error_after_bind_selects_socket_pair_and_delivers_http(self):
+        original_connect = http.client.HTTPConnection.connect
+        fake_server = _FakeLocalServer()
+        url, transport = _start_test_transport(
+            self,
+            fake_server,
+            mock.Mock(),
+            connect=mock.Mock(side_effect=PermissionError(1, "Operation not permitted")),
+        )
+        self.assertEqual((url, transport), ("http://127.0.0.1:4870", "socketpair"))
+        self.assertEqual((fake_server.bind_calls, fake_server.activate_calls, fake_server.close_calls), (1, 1, 1))
+        self.assertFalse(fake_server.started.is_set())
+        self.assertIsNot(http.client.HTTPConnection.connect, original_connect)
+
+        # Also exercise the full HTTP client and Record handler over socketpair
+        # when binding succeeds or fails but local TCP connect is denied.
+        self.doCleanups()
+        server = HTTPServer(("127.0.0.1", 0), Record, bind_and_activate=False)
+        self.addCleanup(server.server_close)
+        server.requests = []
+        server.replies = [(201, LIST_REPLY)]
+
+        def connect_pair(connection):
+            address = connection.host, connection.port
+            self.assertEqual(address, ("127.0.0.1", 4870))
+            self.assertEqual(connection.timeout, post.LIST_TIMEOUT)
+            client, peer = socket.socketpair()
+            client.settimeout(connection.timeout)
+
+            def handle():
+                with peer:
+                    server.finish_request(peer, address)
+
+            thread = threading.Thread(target=handle)
+            thread.start()
+            self.addCleanup(thread.join)
+            connection.sock = client
+
+        url, transport = _start_test_transport(
+            self,
+            server,
+            connect_pair,
+            connect=mock.Mock(side_effect=PermissionError(1, "Operation not permitted")),
+        )
+        self.assertEqual((url, transport), ("http://127.0.0.1:4870", "socketpair"))
+        with tempfile.TemporaryDirectory() as folder:
+            chain = fixtures.FakeChain()
+            wallet = "0x" + "ab" * 20
+            fixtures.add_eip1967_proxy(chain, wallet)
+            signature = Signature("eip191", wallet, "0x" + "ab" * 65)
+            receipt = replace(fixtures.check(chain), signature=signature)
+            contracts = ContractList(
+                1, "ethereum", 1, "Café", [fixtures.PROXY], [], receipt.read_at.utc, signature
+            )
+            listfile = Path(folder) / "list.json"
+            listfile.write_text(contracts.to_json(), encoding="utf-8")
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = post.main(["list", str(listfile), "--to", url], sleep=mock.Mock())
+            self.assertEqual(
+                (code, out.getvalue() + err.getvalue()),
+                (0, "list.json HTTP 201 List accepted at block 987654 with 2 live contracts.\n"),
+            )
+            expected_body = json.dumps(
+                {"list": contracts.to_dict()}, sort_keys=True, separators=(",", ":")
+            ).encode()
+            self.assertEqual(server.requests, [("/api/openwatch/lists", "application/json", expected_body)])
