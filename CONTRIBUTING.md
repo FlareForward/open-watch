@@ -19,3 +19,11 @@ make test
 `make test` must pass both with and without the optional tools. `make live` is separate and optional: it reads four public mainnet contracts through the public RPC and explorer listed in the README, so it needs the network and sends those four addresses there. Every third-party reference must state its license and have a line in [CREDITS.md](CREDITS.md).
 
 Pull requests are read for private data before merge. The maintainers never certify a result by hand and never take payment to change a result.
+
+## Credit other people's work
+
+For an external reference, name the project and its author or maintainer, link to the original source, and record its license in [CREDITS.md](CREDITS.md). Distinguish independent references from work included in Open Watch.
+
+Before including code or other material, verify that its license permits the intended use. Record the upstream revision, identify the files you used and describe what you changed. Preserve applicable copyright, license and attribution notices with the material. If the rights are unclear, link to the original and obtain permission before including it.
+
+Only describe someone as a technology partner with their agreement.
