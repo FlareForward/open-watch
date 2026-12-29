@@ -66,6 +66,8 @@ HARDHAT_CONFIG_NAMES = {
     "hardhat.config.ts",
 }
 
+PROJECT_BOUNDARY_MARKERS = (".git", ".hg", ".svn")
+
 
 class DetectorError(Exception):
     def __init__(self, code: str, detail: str):
@@ -123,11 +125,55 @@ def emit_header() -> None:
         print("REFRESH OVERDUE")
 
 
+def os_error_reason(exc: OSError) -> str:
+    return exc.strerror or type(exc).__name__
+
+
+def safe_path_label(path: Path, base: Optional[Path] = None) -> str:
+    """Return a relative or basename label without exposing private machine paths."""
+    try:
+        resolved = path.resolve()
+    except (OSError, RuntimeError):
+        return path.name or "target"
+    if base is not None:
+        try:
+            resolved_base = base.resolve()
+            if resolved_base.is_file():
+                resolved_base = resolved_base.parent
+            relative = resolved.relative_to(resolved_base).as_posix()
+            if relative and relative != ".":
+                return relative
+        except (OSError, RuntimeError, ValueError):
+            pass
+    try:
+        home = Path.home().resolve()
+    except (OSError, RuntimeError):
+        home = None
+    if home is not None and resolved == home:
+        return "target"
+    try:
+        cwd = Path.cwd().resolve()
+        if home is not None:
+            cwd_exposes_home = cwd == cwd.parent or (cwd != home and is_within(home, cwd))
+        else:
+            cwd_exposes_home = cwd == cwd.parent
+        if not cwd_exposes_home:
+            relative = resolved.relative_to(cwd).as_posix()
+            if relative and relative != ".":
+                return relative
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return path.name or "target"
+
+
 def load_snapshot() -> List[Dict[str, Any]]:
     try:
         raw = SNAPSHOT_PATH.read_bytes()
     except OSError as exc:
-        raise DetectorError("SNAPSHOT_UNREADABLE", "%s: %s" % (SNAPSHOT_PATH, exc))
+        raise DetectorError(
+            "SNAPSHOT_UNREADABLE",
+            "%s: %s" % (SNAPSHOT_NAME, os_error_reason(exc)),
+        )
     try:
         data = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -145,48 +191,83 @@ def load_snapshot() -> List[Dict[str, Any]]:
     return data
 
 
-def read_text(path: Path) -> str:
+def read_text(path: Path, base: Optional[Path] = None) -> str:
     try:
         return path.read_text(encoding="utf-8")
     except UnicodeDecodeError:
         try:
             return path.read_text(encoding="utf-8", errors="replace")
         except OSError as exc:
-            raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (path, exc))
+            raise DetectorError(
+                "INPUT_UNREADABLE",
+                "%s: %s" % (safe_path_label(path, base), os_error_reason(exc)),
+            )
     except OSError as exc:
-        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (path, exc))
+        raise DetectorError(
+            "INPUT_UNREADABLE",
+            "%s: %s" % (safe_path_label(path, base), os_error_reason(exc)),
+        )
 
 
 def collect_files(target: Path) -> List[Path]:
-    if not target.exists():
-        raise DetectorError("INPUT_UNREADABLE", "%s does not exist" % target)
-    if target.is_file():
+    label = safe_path_label(target)
+    try:
+        exists = target.exists()
+    except OSError as exc:
+        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (label, os_error_reason(exc)))
+    if not exists:
+        raise DetectorError("INPUT_UNREADABLE", "%s does not exist" % label)
+    try:
+        is_file = target.is_file()
+    except OSError as exc:
+        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (label, os_error_reason(exc)))
+    if is_file:
         try:
+            with target.open("rb"):
+                pass
             if target.stat().st_size == 0:
-                raise DetectorError("EMPTY_INPUT", "%s is empty" % target)
+                raise DetectorError("EMPTY_INPUT", "%s is empty" % label)
         except OSError as exc:
-            raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (target, exc))
+            raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (label, os_error_reason(exc)))
         return [target]
-    if not target.is_dir():
-        raise DetectorError("INPUT_UNREADABLE", "%s is not a regular file or directory" % target)
+    try:
+        is_dir = target.is_dir()
+    except OSError as exc:
+        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (label, os_error_reason(exc)))
+    if not is_dir:
+        raise DetectorError("INPUT_UNREADABLE", "%s is not a regular file or directory" % label)
 
     files: List[Path] = []
+
+    def handle_walk_error(exc: OSError) -> None:
+        failed_path = Path(exc.filename) if exc.filename else target
+        raise DetectorError(
+            "INPUT_UNREADABLE",
+            "%s: %s" % (safe_path_label(failed_path, target), os_error_reason(exc)),
+        )
+
     try:
-        for directory, dirnames, filenames in os.walk(str(target), followlinks=False):
+        for directory, dirnames, filenames in os.walk(
+            str(target), followlinks=False, onerror=handle_walk_error
+        ):
             dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
             for filename in sorted(filenames):
                 path = Path(directory) / filename
                 if path.is_file():
                     files.append(path)
     except OSError as exc:
-        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (target, exc))
+        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (label, os_error_reason(exc)))
     if not files:
-        raise DetectorError("EMPTY_INPUT", "%s contains no readable files" % target)
+        raise DetectorError("EMPTY_INPUT", "%s contains no readable files" % label)
     try:
         if all(path.stat().st_size == 0 for path in files):
-            raise DetectorError("EMPTY_INPUT", "%s contains only empty files" % target)
+            raise DetectorError("EMPTY_INPUT", "%s contains only empty files" % label)
     except OSError as exc:
-        raise DetectorError("INPUT_UNREADABLE", str(exc))
+        failed_path = Path(exc.filename) if exc.filename else target
+        raise DetectorError(
+            "INPUT_UNREADABLE",
+            "%s: %s" % (safe_path_label(failed_path, target), os_error_reason(exc)),
+        )
     return files
 
 
@@ -199,13 +280,26 @@ def has_project_marker(directory: Path) -> bool:
             for child in directory.iterdir()
         )
     except OSError as exc:
-        raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (directory, exc))
+        raise DetectorError(
+            "INPUT_UNREADABLE",
+            "%s: %s" % (safe_path_label(directory), os_error_reason(exc)),
+        )
+
+
+def is_project_boundary(directory: Path) -> bool:
+    for marker in PROJECT_BOUNDARY_MARKERS:
+        try:
+            if (directory / marker).exists():
+                return True
+        except OSError:
+            return True
+    return False
 
 
 def is_within(path: Path, folder: Path) -> bool:
     try:
         path.resolve().relative_to(folder.resolve())
-    except ValueError:
+    except (OSError, RuntimeError, ValueError):
         return False
     return True
 
@@ -213,12 +307,22 @@ def is_within(path: Path, folder: Path) -> bool:
 def resolve_scan_target(target: Path) -> Path:
     if not target.exists() or (target.is_file() and target.suffix.lower() != ".sol"):
         return target
-    directory = target.parent if target.is_file() else target
+    start = target.parent if target.is_file() else target
+    directory = start
+    try:
+        home = Path.home().resolve()
+    except (OSError, RuntimeError):
+        home = None
     while True:
-        if has_project_marker(directory):
-            return directory
+        try:
+            if has_project_marker(directory):
+                return directory
+        except DetectorError:
+            return target
+        if is_project_boundary(directory):
+            return target
         parent = directory.parent
-        if parent == directory:
+        if parent == directory or (home is not None and (directory == home or parent == home)):
             return target
         directory = parent
 
@@ -252,8 +356,10 @@ def base_settings(version: Version, solidity_texts: Sequence[str]) -> Dict[str, 
     }
 
 
-def parse_foundry(path: Path, solidity_texts: Sequence[str]) -> List[CompilerTarget]:
-    text = read_text(path)
+def parse_foundry(
+    path: Path, solidity_texts: Sequence[str], base: Optional[Path] = None
+) -> List[CompilerTarget]:
+    text = read_text(path, base)
     section = ""
     values: Dict[str, str] = {}
     for raw_line in text.splitlines():
@@ -313,8 +419,10 @@ def strip_js_comments(text: str) -> str:
     return re.sub(r"/\*.*?\*/|//[^\r\n]*", "", text, flags=re.DOTALL)
 
 
-def parse_hardhat(path: Path, solidity_texts: Sequence[str]) -> List[CompilerTarget]:
-    text = strip_js_comments(read_text(path))
+def parse_hardhat(
+    path: Path, solidity_texts: Sequence[str], base: Optional[Path] = None
+) -> List[CompilerTarget]:
+    text = strip_js_comments(read_text(path, base))
     version_strings = re.findall(
         r"(?:\bsolidity\s*:\s*|\bversion\s*:\s*)[\"']([0-9]+\.[0-9]+\.[0-9]+)[\"']",
         text,
@@ -366,21 +474,23 @@ def pragma_expression(text: str) -> Optional[str]:
     return match.group(1).strip() if match else None
 
 
-def discover_targets(files: Sequence[Path]) -> List[CompilerTarget]:
+def discover_targets(
+    files: Sequence[Path], base: Optional[Path] = None
+) -> List[CompilerTarget]:
     solidity_files = [path for path in files if path.suffix.lower() == ".sol"]
-    solidity_texts = [read_text(path) for path in solidity_files]
+    solidity_texts = [read_text(path, base) for path in solidity_files]
     targets: List[CompilerTarget] = []
 
     for path in files:
         if path.name == "foundry.toml":
-            targets.extend(parse_foundry(path, solidity_texts))
+            targets.extend(parse_foundry(path, solidity_texts, base))
         elif path.name in HARDHAT_CONFIG_NAMES:
-            targets.extend(parse_hardhat(path, solidity_texts))
+            targets.extend(parse_hardhat(path, solidity_texts, base))
 
     if not targets:
         for path in files:
             if path.name in {".solc-version", "solc-version", "solc.version"}:
-                text = read_text(path).strip()
+                text = read_text(path, base).strip()
                 try:
                     version = Version.parse(text)
                 except ValueError:
@@ -436,7 +546,10 @@ def discover_scoped_targets(
                 if child.is_file() and is_configuration_file(child)
             )
         except OSError as exc:
-            raise DetectorError("INPUT_UNREADABLE", "%s: %s" % (scan_target, exc))
+            raise DetectorError(
+                "INPUT_UNREADABLE",
+                "%s: %s" % (safe_path_label(scan_target, target), os_error_reason(exc)),
+            )
     candidates.extend(path for path in files if is_configuration_file(path))
     candidates = sorted(set(candidates))
 
@@ -460,8 +573,10 @@ def discover_scoped_targets(
     for directory, config_files in sorted(configurations.items(), key=lambda item: str(item[0])):
         group_files = [*config_files, *governed[directory]]
         try:
-            group_targets = discover_targets(group_files)
+            group_targets = discover_targets(group_files, base=target)
         except DetectorError as exc:
+            if exc.code != "SOLC_VERSION_UNRESOLVED":
+                raise
             unresolved = exc
             continue
         for compiler in group_targets:
@@ -470,8 +585,10 @@ def discover_scoped_targets(
 
     if ungoverned:
         try:
-            group_targets = discover_targets(ungoverned)
+            group_targets = discover_targets(ungoverned, base=target)
         except DetectorError as exc:
+            if exc.code != "SOLC_VERSION_UNRESOLVED":
+                raise
             unresolved = exc
         else:
             for compiler in group_targets:
@@ -479,7 +596,7 @@ def discover_scoped_targets(
             targets.extend(group_targets)
 
     if not configurations and not ungoverned:
-        return discover_targets(files)
+        return discover_targets(files, base=target)
     if not targets:
         if unresolved is not None:
             raise unresolved
@@ -564,12 +681,19 @@ def format_settings(settings: Dict[str, Any]) -> str:
 
 
 def inspect_target(
-    compiler: CompilerTarget, bugs: Sequence[Dict[str, Any]], emit_text: bool = True
+    compiler: CompilerTarget,
+    bugs: Sequence[Dict[str, Any]],
+    emit_text: bool = True,
+    base: Optional[Path] = None,
 ) -> Tuple[List[Dict[str, Any]], int, int, bool]:
     if emit_text:
         print(
             "COMPILER version=%s source=%s %s"
-            % (compiler.version, compiler.source, format_settings(compiler.settings))
+            % (
+                compiler.version,
+                safe_path_label(compiler.source, base),
+                format_settings(compiler.settings),
+            )
         )
         if compiler.version.as_tuple() > CONFIRMED_RELEASE_CEILING:
             print(
@@ -677,10 +801,10 @@ def compiler_file_evidence(
     for path in sorted(set(applicable)):
         try:
             displayed = path.resolve().relative_to(relative_to.resolve()).as_posix()
-        except ValueError:
+        except (OSError, RuntimeError, ValueError):
             displayed = path.name
         item = {"file": displayed, "version": str(compiler.version)}
-        expression = pragma_expression(read_text(path))
+        expression = pragma_expression(read_text(path, relative_to))
         if expression:
             item["pragma"] = expression
         evidence.append(item)
@@ -771,14 +895,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if not args.target:
             raise DetectorError("INPUT_UNREADABLE", "no target path was provided")
         bugs = load_snapshot()
-        target_path = Path(args.target).resolve()
-        scan_target = resolve_scan_target(target_path)
+        try:
+            target_path = Path(args.target).resolve()
+        except (OSError, RuntimeError) as exc:
+            reason = os_error_reason(exc) if isinstance(exc, OSError) else type(exc).__name__
+            raise DetectorError(
+                "INPUT_UNREADABLE",
+                "%s: %s" % (safe_path_label(Path(args.target)), reason),
+            )
         files = collect_files(target_path)
+        scan_target = resolve_scan_target(target_path)
         compiler_targets = discover_scoped_targets(target_path, scan_target, files)
         if human:
             print(
                 "INPUT path=%s files=%d snapshot_entries=%d"
-                % (target_path, len(files), len(bugs))
+                % (safe_path_label(target_path), len(files), len(bugs))
             )
         findings: List[Dict[str, Any]] = []
         confirmed_total = 0
@@ -786,7 +917,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         should_gate = False
         for compiler in compiler_targets:
             compiler_findings, confirmed, unconfirmed, compiler_gate = inspect_target(
-                compiler, bugs, emit_text=human
+                compiler, bugs, emit_text=human, base=target_path
             )
             file_evidence = compiler_file_evidence(
                 compiler,

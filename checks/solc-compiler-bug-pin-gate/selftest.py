@@ -532,6 +532,157 @@ def main() -> int:
 
         cell("exit and named error assertions", exit_errors)
 
+        def denied_parent_and_required_file() -> None:
+            home_str = str(Path.home())
+            work_str = str(work.resolve())
+
+            # Project boundary stops upward walk at .git so an outer unrelated config is ignored.
+            outer = work / "outer-workspace"
+            repo = outer / "bounded-repo"
+            repo_src = repo / "src"
+            repo_src.mkdir(parents=True)
+            (outer / "foundry.toml").write_text(
+                '[profile.default]\nsolc_version = "0.8.35"\n',
+                encoding="utf-8",
+            )
+            (repo / ".git").mkdir()
+            bounded_sol = repo_src / "Probe.sol"
+            bounded_sol.write_text(
+                "// SPDX-License-Identifier: MIT\npragma solidity 0.8.39;\ncontract Probe {}\n",
+                encoding="utf-8",
+            )
+            code, report, output = run_check(bounded_sol, cwd=work)
+            assert code == 0 and report["status"] == "CLEAN" and not report["errors"]
+            assert home_str not in output and work_str not in output
+
+            # Denied optional parent (chmod 0o111) must not fail or leak parent paths.
+            denied_parent = work / "denied-parent"
+            standalone_src = denied_parent / "standalone" / "src"
+            standalone_src.mkdir(parents=True)
+            standalone_sol = standalone_src / "Probe.sol"
+            standalone_sol.write_text(
+                "// SPDX-License-Identifier: MIT\npragma solidity 0.8.35;\ncontract Probe {}\n",
+                encoding="utf-8",
+            )
+            configured_project = denied_parent / "configured"
+            configured_src = configured_project / "src"
+            configured_src.mkdir(parents=True)
+            (configured_project / "foundry.toml").write_text(
+                '[profile.default]\nsolc_version = "0.8.39"\n',
+                encoding="utf-8",
+            )
+            configured_sol = configured_src / "Probe.sol"
+            configured_sol.write_text(
+                "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\ncontract Probe {}\n",
+                encoding="utf-8",
+            )
+            denied_parent.chmod(0o111)
+            try:
+                code, report, output = run_check(standalone_sol, cwd=work)
+                assert code == 0 and report["status"] == "AFFECTED" and not report["errors"]
+                assert finding_for(report, "SOL-2026-3")
+                assert home_str not in output and work_str not in output and "denied-parent" not in output
+
+                code, report, output = run_check(configured_sol, cwd=work)
+                assert code == 0 and report["status"] == "CLEAN" and not report["errors"]
+                assert home_str not in output and work_str not in output and "denied-parent" not in output
+            finally:
+                denied_parent.chmod(0o755)
+
+            # Seatbelt-style EPERM on an optional ancestor during programmatic run.
+            spec = importlib.util.spec_from_file_location("solc_pin_denied_parent", CHECK)
+            assert spec is not None and spec.loader is not None
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = module
+            spec.loader.exec_module(module)
+            real_has_marker = module.has_project_marker
+
+            def eperm_on_parent(directory: Path) -> bool:
+                if directory.resolve() == denied_parent.resolve():
+                    raise module.DetectorError(
+                        "INPUT_UNREADABLE",
+                        "%s: Operation not permitted" % module.safe_path_label(directory),
+                    )
+                return real_has_marker(directory)
+
+            buf = io.StringIO()
+            with mock.patch.object(module, "has_project_marker", side_effect=eperm_on_parent), \
+                    contextlib.redirect_stdout(buf):
+                code = module.main([str(standalone_sol), "--json"])
+            raw = buf.getvalue()
+            report = json.loads(raw)
+            assert code == 0 and report["status"] == "AFFECTED" and not report["errors"]
+            assert home_str not in raw and work_str not in raw
+
+            # Denied required file (chmod 0o000) must stay an explicit error with no machine path.
+            req_project = work / "denied-required"
+            req_src = req_project / "src"
+            req_src.mkdir(parents=True)
+            req_foundry = req_project / "foundry.toml"
+            req_foundry.write_text(
+                '[profile.default]\nsolc_version = "0.8.39"\n',
+                encoding="utf-8",
+            )
+            req_sol = req_src / "Secret.sol"
+            req_sol.write_text(
+                "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\ncontract Secret {}\n",
+                encoding="utf-8",
+            )
+            if os.geteuid() != 0:
+                req_sol.chmod(0o000)
+                try:
+                    code, report, output = run_check(req_sol, cwd=work)
+                    gated, _, gated_output = run_check(req_sol, "--enforce", cwd=work)
+                    assert code == 0 and gated == 1
+                    assert report["status"] == "ERROR"
+                    assert report["errors"][0]["code"] == "INPUT_UNREADABLE"
+                    assert home_str not in output and work_str not in output
+                    assert home_str not in gated_output and work_str not in gated_output
+
+                    dir_code, dir_report, dir_output = run_check(req_project, "--enforce", cwd=work)
+                    assert dir_code == 1 and dir_report["status"] == "ERROR"
+                    assert dir_report["errors"][0]["code"] == "INPUT_UNREADABLE"
+                    assert home_str not in dir_output and work_str not in dir_output
+                finally:
+                    req_sol.chmod(0o644)
+
+                req_foundry.chmod(0o000)
+                try:
+                    cfg_code, cfg_report, cfg_output = run_check(req_sol, "--enforce", cwd=work)
+                    assert cfg_code == 1 and cfg_report["status"] == "ERROR"
+                    assert cfg_report["errors"][0]["code"] == "INPUT_UNREADABLE"
+                    assert home_str not in cfg_output and work_str not in cfg_output
+                finally:
+                    req_foundry.chmod(0o644)
+
+                denied_dir = work / "denied-target-dir"
+                denied_dir.mkdir()
+                denied_dir.chmod(0o000)
+                try:
+                    dd_code, dd_report, dd_output = run_check(denied_dir, "--enforce", cwd=work)
+                    assert dd_code == 1 and dd_report["status"] == "ERROR"
+                    assert dd_report["errors"][0]["code"] == "INPUT_UNREADABLE"
+                    assert home_str not in dd_output and work_str not in dd_output
+                finally:
+                    denied_dir.chmod(0o755)
+
+            # Even if an OSError carries an absolute home filename, JSON error never embeds it.
+            fake_home_file = Path.home() / "private-required" / "Secret.sol"
+            buf = io.StringIO()
+            with mock.patch.object(
+                Path,
+                "read_text",
+                side_effect=PermissionError(13, "Permission denied", str(fake_home_file)),
+            ), contextlib.redirect_stdout(buf):
+                code = module.main([str(req_sol), "--enforce", "--json"])
+            raw = buf.getvalue()
+            report = json.loads(raw)
+            assert code == 1 and report["status"] == "ERROR"
+            assert report["errors"][0]["code"] == "INPUT_UNREADABLE"
+            assert home_str not in raw and work_str not in raw
+
+        cell("denied optional parent and denied required input regressions", denied_parent_and_required_file)
+
         def offline_static() -> None:
             tree = ast.parse(CHECK.read_text(encoding="utf-8"))
             imports: set[str] = set()
