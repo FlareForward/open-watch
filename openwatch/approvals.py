@@ -8,6 +8,10 @@ from pathlib import Path
 from .chains import CHAINS
 from .rpc import Rpc, RpcError
 
+APPROVAL_CHAINS = {
+    **CHAINS,
+    'bsc': {'chain_id': 56, 'rpc': 'https://bsc-dataseed.bnbchain.org'},
+}
 MAX = 2**256 - 1
 GUIDE = ("Disconnecting or unstaking does not revoke a permission. In your trusted "
          "wallet approval manager, verify network, token and spender. For unwanted "
@@ -59,10 +63,16 @@ def read_word(rpc, token, selector, *args):
 
 
 def check(rpc, chain, rows):
-    groups = validate(rows)
-    if rpc.chain_id() != CHAINS[chain]['chain_id']:
+    return snapshot(rpc, chain, validate(rows))
+
+
+def snapshot(rpc, chain, groups, minimum_block=0):
+    """Read one block for validated wallet/token groups."""
+    if rpc.chain_id() != APPROVAL_CHAINS[chain]['chain_id']:
         raise ValueError("Wrong network.")
     block = rpc.block_number()
+    if block < minimum_block:
+        raise ValueError("The RPC block predates the supplied history.")
     rpc.pin_block(block)
     totals, details, wallets = {}, [], set()
     counts = dict(checked=0, outstanding=0, unlimited=0, exited=0, retired=0,
@@ -104,7 +114,7 @@ def check(rpc, chain, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', type=Path, nargs='?', help='Omit for a guided check.')
-    parser.add_argument('--chain', choices=CHAINS, required=True)
+    parser.add_argument('--chain', choices=APPROVAL_CHAINS, required=True)
     parser.add_argument('--details', action='store_true', help='Include private per-wallet rows.')
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--watch', type=int, metavar='SECONDS',
@@ -128,7 +138,7 @@ def main():
         validate(rows)
     except (EOFError, OSError, ValueError, RecursionError):
         parser.error("Check the supplied addresses or list format.")
-    rpc = Rpc(CHAINS[args.chain]['rpc'])
+    rpc = Rpc(APPROVAL_CHAINS[args.chain]['rpc'])
     while True:
         try:
             report = check(rpc, args.chain, rows)

@@ -18,6 +18,8 @@ python3 -m openwatch.approvals --chain flare
 
 You need three public addresses. Have your wallet, token contract and approved spender ready. The network provider sees these addresses. No wallet connection is required.
 
+Teams can use their own decoded Approval history to generate an aggregate [Protocol TVA report](docs/PROTOCOL_TVA.md). The guide includes a fictional example you can run offline.
+
 ## Pick your door
 
 Is your code on GitHub?
