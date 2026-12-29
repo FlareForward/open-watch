@@ -116,3 +116,5 @@ means invalid inputs or incomplete reads. A missing read makes that token's tota
 unknown. A report covers only listed pairs. It does not discover wallets, check
 NFT permissions or downstream Permit2 grants, calculate dollars,
 or affect certification. Do not publish individual records.
+
+For team-supplied Approval history and aggregate USD reports, see [Protocol TVA](PROTOCOL_TVA.md).
